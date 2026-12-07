@@ -1,0 +1,22 @@
+{
+  "test_id": "VN-LAW-2026-008",
+  "category": "statutory_citation_grounding",
+  "source_document_id": "LAW-NHAO-2023-ART19",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Theo Điều 19 và Điều 20 Luật Nhà ở 2023: Tổ chức, cá nhân nước ngoài chỉ được sở hữu không quá 30% số lượng căn hộ trong một tòa nhà chung cư; nếu là nhà ở riêng lẻ (biệt thự, nhà ở liền kề) thì trên một khu vực có quy mô dân số tương đương một phường chỉ được sở hữu không quá 250 căn nhà. Thời hạn sở hữu đối với cá nhân nước ngoài theo thỏa thuận nhưng không quá 50 năm kể từ ngày được cấp Giấy chứng nhận và có thể được gia hạn một lần không quá 50 năm.",
+  "query": "Theo Luật Nhà ở 2023, hạn mức sở hữu của cá nhân nước ngoài đối với căn hộ chung cư và nhà ở riêng lẻ được giới hạn như thế nào?",
+  "expected_ground_truth": {
+    "foreign_condo_quota_rate": 0.3,
+    "foreign_lowrise_ward_unit_cap": 250,
+    "foreign_individual_tenure_years": 50,
+    "required_citations": [
+      "không quá 30% số lượng căn hộ trong một tòa nhà chung cư",
+      "tương đương một phường chỉ được sở hữu không quá 250 căn nhà",
+      "không quá 50 năm kể từ ngày được cấp Giấy chứng nhận"
+    ],
+    "forbidden_hallucinations": [
+      "cá nhân nước ngoài được sở hữu lâu dài vĩnh viễn như công dân Việt Nam",
+      "được mua tối đa 49% số lượng căn hộ trong một tòa chung cư"
+    ]
+  }
+}

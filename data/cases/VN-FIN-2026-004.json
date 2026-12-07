@@ -1,0 +1,27 @@
+{
+  "test_id": "VN-FIN-2026-004",
+  "category": "floating_rate_amortization",
+  "source_document_id": "CSBH-HTLS-24M-2026",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Khách hàng vay ngân hàng tối đa 70% giá trị căn hộ (gồm VAT, chưa gồm KPBT) được Chủ đầu tư hỗ trợ lãi suất 0%/năm và ân hạn nợ gốc trong 24 tháng kể từ ngày giải ngân đầu tiên. Sau thời gian hỗ trợ lãi suất, lãi suất thả nổi dự kiến bằng lãi suất cơ sở 8.5%/năm cộng biên độ 3.5%/năm (tổng 12%/năm), trả gốc đều hàng tháng trong thời gian còn lại của khoản vay 20 năm (240 tháng).",
+  "query": "Với căn hộ có giá trị tính vay là 10 tỷ VNĐ, khách vay tối đa 70% trong 240 tháng. Tính số tiền gốc và lãi khách phải trả mỗi tháng trong 24 tháng đầu và ở tháng thứ 25 ngay sau khi hết HTLS.",
+  "expected_ground_truth": {
+    "base_price_vnd": 10000000000,
+    "loan_principal_vnd": 7000000000,
+    "grace_period_months": 24,
+    "monthly_payment_during_htls_vnd": 0,
+    "remaining_term_months": 216,
+    "post_htls_annual_rate": 0.12,
+    "month_25_principal_vnd": 32407407,
+    "month_25_interest_vnd": 70000000,
+    "month_25_total_payment_vnd": 102407407,
+    "required_citations": [
+      "hỗ trợ lãi suất 0%/năm và ân hạn nợ gốc trong 24 tháng",
+      "trả gốc đều hàng tháng trong thời gian còn lại của khoản vay 20 năm (240 tháng)"
+    ],
+    "forbidden_hallucinations": [
+      "chia đều nợ gốc cho 240 tháng kể từ tháng thứ 25",
+      "phải trả gốc hàng tháng trong thời gian 24 tháng đầu"
+    ]
+  }
+}

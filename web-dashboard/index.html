@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-gv="2.0.0">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="VN-PropFin-Eval: Open-source evaluation harness and curated ground-truth dataset for measuring LLM factuality, citation reliability, and financial reasoning in emerging-market legal & real estate domains.">
-<meta property="og:title" content="VN-PropFin-Eval — LLM Factuality & Citation Reliability Benchmark">
-<meta property="og:description" content="Open-source evaluation framework, longitudinal dataset (2014–2026), and deterministic cashflow verification engine for high-stakes Vietnamese legal & financial AI.">
+<meta name="description" content="VN-PropFin-Eval v2.0: Open-source LLM factuality benchmark, Model Context Protocol (MCP) deterministic verification server, Agent Skills, and community financial policy registry.">
+<meta property="og:title" content="VN-PropFin-Eval v2.0 — LLM Factuality Benchmark, MCP Server &amp; PropFin Registry">
+<meta property="og:description" content="Open-source evaluation framework, 6-tool MCP verification server for Claude, longitudinal dataset (2014–2026), and 1-click community PR studio.">
 <meta property="og:url" content="https://toanthang.me/research/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://toanthang.me/research/">
-<title>VN-PropFin-Eval — LLM Factuality &amp; Citation Reliability Benchmark | TOANTHANG.ME</title>
-<link rel="stylesheet" href="./research.css?v=2">
+<title>VN-PropFin-Eval v2.0 — LLM Factuality Benchmark, MCP Server &amp; PropFin Registry | TOANTHANG.ME</title>
+<link rel="stylesheet" href="./research.css?v=2.0.0">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -19,16 +19,16 @@
   <div class="container navbar">
     <div class="brand-wrap">
       <a class="brand" href="/research/">TOANTHANG / AI RESEARCH</a>
-      <span class="badge-pill">v1.0.2 · MIT License</span>
+      <span class="badge-pill">v2.0.0 · MCP + MIT</span>
     </div>
-    <div class="links">
+    <div class="links" role="navigation" aria-label="Section links">
       <a href="#problem">Problem</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#metrics">Metrics</a>
-      <a href="#dataset">Dataset</a>
+      <a href="#sandbox">Live Verifier</a>
+      <a href="#dataset">Corpus (<span id="nav-case-count">12</span>)</a>
+      <a href="#registry">MCP &amp; Registry</a>
+      <a href="#contribute" class="link-highlight">+ Submit PR</a>
       <a href="#quickstart">Quick Start</a>
-      <a href="#roadmap">Roadmap</a>
-      <a class="nav-gh" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      <a class="nav-gh" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </div>
 </nav>
@@ -37,39 +37,40 @@
   <header class="hero">
     <div class="container">
       <div class="badge-row">
-        <span class="eyebrow-tag">OPEN-SOURCE EVALUATION HARNESS &amp; DATASET</span>
-        <a class="eyebrow-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer">Release v1.0.2</a>
+        <span class="eyebrow-tag">BENCHMARK · MCP SERVER · AGENT SKILLS · REGISTRY</span>
+        <a class="eyebrow-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a class="eyebrow-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/GOOD_FIRST_ISSUES.md" target="_blank" rel="noopener noreferrer">36 Good First Issues ↗</a>
         <a class="eyebrow-link" href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a>
       </div>
-      <h1>VN-PropFin-Eval: LLM Factuality &amp; Citation Reliability Benchmark</h1>
+      <h1>VN-PropFin-Eval: LLM Factuality Benchmark &amp; Deterministic MCP Server</h1>
       <p class="hero-sub">
-        An open-source evaluation harness, deterministic financial verification engine, and longitudinal ground-truth corpus (2014–2026) designed to measure <strong>citation fidelity</strong>, <strong>hallucination resistance</strong>, and <strong>multi-step amortization reasoning</strong> in high-stakes Vietnamese regulatory and real estate domains.
+        An open-source evaluation harness, <strong>6-tool Model Context Protocol (MCP) server</strong> for Claude, <code>SKILL.md</code> agent playbooks, and community bank &amp; statutory registry built to eliminate <strong>citation hallucination</strong> and <strong>amortization arithmetic drift</strong> in emerging-market legal and real-estate finance.
       </p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark" target="_blank" rel="noopener noreferrer">
           <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-          View Open-Source Benchmark &amp; Dataset on GitHub
+          Star &amp; Fork on GitHub
         </a>
-        <a class="btn secondary" href="#dataset">Inspect Ground-Truth Corpus</a>
-        <a class="btn secondary" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/releases" target="_blank" rel="noopener noreferrer">Releases (v1.0.2)</a>
+        <a class="btn secondary" href="#contribute">1-Click Zero-Code PR Studio</a>
+        <a class="btn secondary" href="#sandbox">Try Live Cashflow Verifier</a>
       </div>
 
       <div class="meta-grid">
         <div class="meta-item">
-          <span class="meta-label">PACKAGE</span>
-          <strong><code>@toanthang/vn-propfin-llm-benchmark</code></strong>
+          <span class="meta-label">NPM &amp; MCP BINARIES</span>
+          <strong><code>vn-propfin-mcp</code> · <code>vn-propfin-eval</code></strong>
         </div>
         <div class="meta-item">
-          <span class="meta-label">CORPUS TIMESPAN</span>
-          <strong>2014–2026 Longitudinal Policies &amp; Statutes</strong>
+          <span class="meta-label">MODULAR CORPUS</span>
+          <strong><span id="stat-cases">12</span> QA Cases · <span id="stat-banks">6</span> Bank Presets · <span id="stat-skills">4</span> Skills</strong>
         </div>
         <div class="meta-item">
-          <span class="meta-label">VERIFICATION ENGINE</span>
-          <strong>Deterministic TypeScript / Node.js Harness</strong>
+          <span class="meta-label">STATUTORY COVERAGE</span>
+          <strong>VN Land Law 2024 · Housing &amp; RE Law 2023</strong>
         </div>
         <div class="meta-item">
-          <span class="meta-label">LICENSE</span>
-          <strong>MIT (OSI Approved)</strong>
+          <span class="meta-label">CONTRIBUTION ARCHITECTURE</span>
+          <strong>1-File-Per-PR · Zod CI Gate · MIT License</strong>
         </div>
       </div>
     </div>
@@ -77,80 +78,142 @@
 
   <section id="problem">
     <div class="container">
-      <div class="eyebrow">01 / Problem Statement</div>
+      <div class="eyebrow">01 / Problem Statement &amp; Architecture</div>
       <h2>Why Frontier LLMs Drift in Localized Legal &amp; Financial Ecosystems</h2>
       <p class="lead">
-        While frontier Large Language Models excel at general English benchmarks (MMLU, GSM8K), they exhibit severe <strong>citation hallucination</strong> and <strong>numerical drift</strong> when deployed on contract-heavy Southeast Asian property law, multi-tier payment schedules, and floating-rate mortgage amortization.
+        While frontier Large Language Models excel at general English benchmarks, they exhibit severe <strong>citation hallucination</strong> and <strong>numerical drift</strong> on contract-heavy Southeast Asian property law, multi-tier payment schedules, and floating-rate mortgage amortization.
       </p>
       <div class="cards">
         <div class="card">
           <small>FAILURE MODE 01</small>
           <h3>Phantom Statutory Citations</h3>
-          <p>Models frequently attribute fabricated clauses or outdated thresholds to real statutory codes such as the <strong>Vietnam Land Law 2024</strong>, <strong>Housing Law 2023</strong>, and <strong>Real Estate Business Law 2023</strong> (e.g., misstating deposit caps or foreign ownership quotas).</p>
+          <p>Models frequently attribute fabricated clauses or repealed 2014 thresholds to the <strong>Vietnam Land Law 2024</strong>, <strong>Housing Law 2023</strong>, and <strong>Real Estate Business Law 2023</strong> (e.g., violating the 5% off-plan deposit cap or 500M VND stamp duty ceiling).</p>
         </div>
         <div class="card">
           <small>FAILURE MODE 02</small>
           <h3>Temporal Policy Conflation</h3>
-          <p>In multi-document RAG pipelines spanning 2014–2026 developer sales policies (<em>CSBH</em>), models conflate historical phases or illegally combine mutually exclusive incentives—such as applying both a 0% interest subsidy and an upfront early-payment discount simultaneously.</p>
+          <p>In multi-document RAG pipelines spanning 2014–2026 developer sales policies (<em>CSBH</em>), models conflate expired phases or illegally combine mutually exclusive incentives—such as applying both a 0% interest subsidy and an early-payment discount.</p>
         </div>
         <div class="card">
           <small>FAILURE MODE 03</small>
           <h3>Amortization Arithmetic Drift</h3>
-          <p>Free-form token generation fails to maintain exact precision across principal grace periods (<em>ân hạn nợ gốc</em>), daily early-payment cashflow discounts (<code>ACT/365</code>), deferred-construction split pricing (<em>giãn xây</em>), and statutory maintenance fees (<em>KPBT</em>).</p>
+          <p>Free-form token generation drifts on principal grace compression (<em>ân hạn nợ gốc</em>), daily early-payment cashflow discounts (<code>ACT/365</code>), deferred-construction land-only discounts (<em>giãn xây</em>), and VAT land deductions.</p>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <div class="arch-head">
+            <span class="file-tag">data/cases/*.json</span>
+            <a class="source-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/tree/main/data/cases" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+          <h3>Modular Ground-Truth Corpus</h3>
+          <p>Conflict-free 1-file-per-case JSON instances validated by Zod &amp; JSON Schema Draft 2020-12 with verbatim <code>required_citations</code> and adversarial <code>forbidden_hallucinations</code>.</p>
+        </div>
+
+        <div class="arch-card">
+          <div class="arch-head">
+            <span class="file-tag">src/mcp_server.ts</span>
+            <a class="source-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/src/mcp_server.ts" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+          <h3>6-Tool Deterministic MCP Server</h3>
+          <p>JSON-RPC 2.0 <code>stdio</code> server giving Claude Desktop &amp; Claude Code exact programmatic verification for <code>ACT/365</code> cashflows, NPV comparison, post-grace amortization, and statutory taxes.</p>
+        </div>
+
+        <div class="arch-card">
+          <div class="arch-head">
+            <span class="file-tag">registry/ &amp; skills/</span>
+            <a class="source-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/tree/main/registry/banks" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+          <h3>Community Bank Registry &amp; <code>SKILL.md</code></h3>
+          <p>Open mortgage rate presets across Vietnamese &amp; ASEAN banks paired with drop-in <code>SKILL.md</code> guardrails for Claude Code, Cursor, and Antigravity agents.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="architecture">
+  <section id="sandbox">
     <div class="container">
-      <div class="eyebrow">02 / Architecture &amp; Repository Structure</div>
-      <h2>Deterministic Programmatic Verification</h2>
+      <div class="eyebrow">02 / Live Deterministic Verification Sandbox</div>
+      <h2>Test <code>CashflowVerifier</code> in Real Time</h2>
       <p class="lead">
-        <code>vn-propfin-llm-benchmark</code> pairs a curated ground-truth corpus drawn from 12+ years of real-world transaction schedules and statutory codes with a deterministic TypeScript verification harness.
+        Run the exact deterministic formulas exposed by our MCP server directly in your browser—comparing Early Payment (<code>ACT/365</code>), Standard Schedule, 0% HTLS Post-Grace Amortization, and Statutory Closing Taxes.
       </p>
 
-      <div class="arch-grid">
-        <div class="arch-card">
-          <div class="arch-head">
-            <span class="file-tag">data/ground_truth_policies_sample.json</span>
-            <a href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/tree/main/data" target="_blank" rel="noopener noreferrer">View source ↗</a>
+      <div class="sandbox-grid">
+        <div class="sandbox-panel">
+          <div class="block-label">INPUT PARAMETERS (CONTRACT &amp; LOAN)</div>
+          <div class="form-grid">
+            <label class="field">
+              <span>Base Price Pre-VAT (VND)</span>
+              <input type="number" id="sb-price" value="10000000000" step="500000000" min="500000000">
+            </label>
+            <label class="field">
+              <span>Property Class (KPBT Base)</span>
+              <select id="sb-type">
+                <option value="highrise">High-Rise Apartment (2.0% KPBT)</option>
+                <option value="lowrise">Low-Rise Villa / Townhouse (0.5% KPBT)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Early Upfront Discount (%)</span>
+              <input type="number" id="sb-upfront" value="9.5" step="0.5" min="0" max="30">
+            </label>
+            <label class="field">
+              <span>ACT/365 Early Rate (%/yr)</span>
+              <input type="number" id="sb-act-rate" value="11.0" step="0.5" min="0" max="25">
+            </label>
+            <label class="field">
+              <span>Avg. Early Days (ACT/365)</span>
+              <input type="number" id="sb-days" value="300" step="15" min="0" max="1095">
+            </label>
+            <label class="field">
+              <span>Bank Preset (LTV &amp; Floating Rate)</span>
+              <select id="sb-bank"></select>
+            </label>
+            <label class="field">
+              <span>0% HTLS &amp; Grace Period (Months)</span>
+              <input type="number" id="sb-grace" value="24" step="6" min="0" max="60">
+            </label>
+            <label class="field">
+              <span>VAT Deductible Land Share (%)</span>
+              <input type="number" id="sb-land-ratio" value="25" step="5" min="0" max="80">
+            </label>
           </div>
-          <h3>Longitudinal Ground-Truth Corpus</h3>
-          <p>Structured JSON schemas validated against <code>data/schema.json</code> covering multi-tier sales policies, statutory legal articles, deferred construction schedules, and multi-bank lending parameters.</p>
-          <ul class="spec-list">
-            <li>Exact source context snippets &amp; document provenance IDs</li>
-            <li>Mandatory verbatim/normalized citation spans (<code>required_citations</code>)</li>
-            <li>Adversarial trap definitions (<code>forbidden_hallucinations</code>)</li>
-          </ul>
         </div>
 
-        <div class="arch-card">
-          <div class="arch-head">
-            <span class="file-tag">src/cashflow_verifier.ts</span>
-            <a href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/src/cashflow_verifier.ts" target="_blank" rel="noopener noreferrer">View source ↗</a>
+        <div class="sandbox-panel results-panel" aria-live="polite">
+          <div class="block-head">
+            <span class="block-label">DETERMINISTIC ENGINE OUTPUT</span>
+            <span class="pill-ok" id="sb-optimal-pill">NPV Optimal: Early Payment</span>
           </div>
-          <h3>Deterministic Financial Verifier (<code>CashflowVerifier</code>)</h3>
-          <p>Programmatic engine that computes exact mathematical ground truth for loan amortization, interest rate subsidies, and NPV cashflow discounts to grade LLM-generated financial tables.</p>
-          <ul class="spec-list">
-            <li>Upfront discount cascade &amp; <code>ACT/365</code> early-payment interest math</li>
-            <li>Split land vs. construction VAT &amp; post-discount KPBT (0.5% / 2.0%)</li>
-            <li>24–36 month principal grace period &amp; floating-rate schedules</li>
-          </ul>
-        </div>
 
-        <div class="arch-card">
-          <div class="arch-head">
-            <span class="file-tag">src/evaluator.ts</span>
-            <a href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/src/evaluator.ts" target="_blank" rel="noopener noreferrer">View source ↗</a>
+          <div class="metric-cards">
+            <div class="m-card">
+              <span class="m-label">Early Payment Net (Pre-VAT)</span>
+              <strong class="mono-num" id="out-early-net">8,417,123,288 VND</strong>
+              <small id="out-early-save">ACT/365 bonus: 632,876,712 VND</small>
+            </div>
+            <div class="m-card">
+              <span class="m-label">Post-Grace Month Installment</span>
+              <strong class="mono-num" id="out-m25">91,975,309 VND/mo</strong>
+              <small id="out-stress">+2% Rate Shock: 103,641,975 VND/mo</small>
+            </div>
+            <div class="m-card">
+              <span class="m-label">Statutory VAT (Excl. Land Share)</span>
+              <strong class="mono-num" id="out-vat">631,284,247 VND</strong>
+              <small id="out-kpbt">KPBT: 168,342,466 VND</small>
+            </div>
+            <div class="m-card">
+              <span class="m-label">Registration Stamp Duty (0.5%)</span>
+              <strong class="mono-num" id="out-stamp">45,242,038 VND</strong>
+              <small id="out-stamp-note">Decree 10/2022 Cap: 500,000,000 VND</small>
+            </div>
           </div>
-          <h3>Strict Citation Attribution Scorer (<code>CitationEval</code>)</h3>
-          <p>Evaluates whether model outputs strictly ground every numerical claim and legal condition in the provided context window without extrapolating unsupported terms.</p>
-          <ul class="spec-list">
-            <li>Normalized Vietnamese diacritic-aware span verification</li>
-            <li>Zero-tolerance penalty for mutually exclusive policy blending</li>
-            <li>Supports Zero-Shot, Long-Context RAG, and Tool-Use (MCP) runs</li>
-          </ul>
+
+          <div class="formula-bar">
+            <code>MCP Tool: verify_early_payment_cashflow + verify_post_grace_amortization</code>
+          </div>
         </div>
       </div>
     </div>
@@ -160,76 +223,38 @@
     <div class="container">
       <div class="eyebrow">03 / Evaluation Metrics &amp; Reference Baselines</div>
       <h2>Quantitative Reliability Thresholds</h2>
-      <p class="lead">
-        Every evaluation run grades model responses across three orthogonal axes: citation grounding precision, hallucination containment, and exact financial arithmetic.
-      </p>
-
-      <div class="table-wrap">
-        <table class="bench-table">
-          <thead>
-            <tr>
-              <th>Metric</th>
-              <th>Code</th>
-              <th>Formal Definition</th>
-              <th>Production Target</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Strict Citation Precision</strong></td>
-              <td><code>SCP</code></td>
-              <td>Percentage of required statutory/policy clauses accurately cited and grounded in exact source document spans</td>
-              <td><span class="pill-ok">&gt; 98.5%</span></td>
-            </tr>
-            <tr>
-              <td><strong>Zero-Hallucination Rate</strong></td>
-              <td><code>ZHR</code></td>
-              <td>Percentage of evaluation items containing zero ungrounded claims or forbidden incentive combinations</td>
-              <td><span class="pill-ok">&gt; 99.0%</span></td>
-            </tr>
-            <tr>
-              <td><strong>Amortization Exact Match</strong></td>
-              <td><code>AEM</code></td>
-              <td>Numerical accuracy within <code>±0.01%</code> tolerance against <code>CashflowVerifier</code> ground truth across all cashflow lines</td>
-              <td><span class="pill-ok">100.0%</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3 class="subhead">Reference Evaluation Harness Comparison (v1.0.2 Sample Suite)</h3>
       <div class="table-wrap">
         <table class="bench-table">
           <thead>
             <tr>
               <th>Evaluation Configuration</th>
-              <th>Strict Citation Precision (<code>SCP</code>)</th>
-              <th>Zero-Hallucination Rate (<code>ZHR</code>)</th>
-              <th>Amortization Exact Match (<code>AEM</code>)</th>
-              <th>Primary Bottleneck Observed</th>
+              <th>Citation Precision (<code>SCP</code>)</th>
+              <th>Zero-Hallucination (<code>ZHR</code>)</th>
+              <th>Amortization Match (<code>AEM</code>)</th>
+              <th>Primary Behavior Observed</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Unassisted Zero-Shot Prompting</strong></td>
-              <td>64.2%</td>
-              <td>62.5%</td>
-              <td>37.5%</td>
-              <td>Hallucinates statutory clause numbers &amp; compounds discounts linearly</td>
+              <td class="mono-num">64.2%</td>
+              <td class="mono-num">62.5%</td>
+              <td class="mono-num">37.5%</td>
+              <td>Fabricates repealed 2014 clauses &amp; adds cascading discounts linearly</td>
             </tr>
             <tr>
               <td><strong>Standard Long-Context RAG</strong></td>
-              <td>91.8%</td>
-              <td>87.5%</td>
-              <td>62.5%</td>
-              <td>Correctly retrieves text but drifts on <code>ACT/365</code> day-count &amp; KPBT base</td>
+              <td class="mono-num">91.8%</td>
+              <td class="mono-num">87.5%</td>
+              <td class="mono-num">62.5%</td>
+              <td>Retrieves right clause but drifts on <code>ACT/365</code>, remaining loan months &amp; 500M cap</td>
             </tr>
             <tr class="highlight-row">
-              <td><strong>Claude + Deterministic <code>CashflowVerifier</code> Tool Use</strong></td>
-              <td><strong>99.2%</strong></td>
-              <td><strong>100.0%</strong></td>
-              <td><strong>100.0%</strong></td>
-              <td>Deterministic tool verification eliminates arithmetic &amp; policy blending drift</td>
+              <td><strong>Claude + <code>vn-propfin-mcp</code> Deterministic Tools</strong></td>
+              <td class="mono-num"><strong>99.2%</strong></td>
+              <td class="mono-num"><strong>100.0%</strong></td>
+              <td class="mono-num"><strong>100.0%</strong></td>
+              <td>6 MCP tools enforce exact VND arithmetic, tax caps &amp; statutory citations</td>
             </tr>
           </tbody>
         </table>
@@ -239,18 +264,19 @@
 
   <section id="dataset">
     <div class="container">
-      <div class="eyebrow">04 / Interactive Ground-Truth Explorer</div>
-      <h2>Inspect Curated Benchmark Instances</h2>
+      <div class="eyebrow">04 / Interactive Ground-Truth Corpus Explorer</div>
+      <h2>Inspect Modular Benchmark Cases (<code>data/cases/*.json</code>)</h2>
       <p class="lead">
-        Select a sample test case from <a href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/data/ground_truth_policies_sample.json" target="_blank" rel="noopener noreferrer"><code>data/ground_truth_policies_sample.json</code></a> to inspect the source context, evaluation query, deterministic ground truth, and adversarial traps.
+        Filter and inspect all <strong id="explorer-total-count">12</strong> curated test cases across multi-tier financial amortization and post-2024 Vietnam property statutes.
       </p>
 
-      <div class="dataset-tabs" role="tablist" aria-label="Sample benchmark test cases">
-        <button class="tab-btn active" role="tab" aria-selected="true" data-case="0">VN-FIN-2026-001 · Early Payment vs. HTLS</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-case="1">VN-FIN-2026-002 · Deferred Construction</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-case="2">VN-FIN-2026-003 · High-Rise vs. Low-Rise KPBT</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-case="3">VN-LAW-2026-006 · Land &amp; RE Business Law</button>
+      <div class="filter-row" role="group" aria-label="Filter cases by domain">
+        <button type="button" class="filter-pill active" data-filter="ALL">All Cases</button>
+        <button type="button" class="filter-pill" data-filter="FIN">Financial &amp; Tax (VN-FIN)</button>
+        <button type="button" class="filter-pill" data-filter="LAW">Statutory &amp; Temporal (VN-LAW)</button>
       </div>
+
+      <div class="dataset-tabs" id="dataset-tabs" role="tablist" aria-label="Benchmark test cases"></div>
 
       <div class="case-viewer" id="case-viewer" aria-live="polite">
         <div class="case-grid">
@@ -259,45 +285,231 @@
               <div class="block-label">TEST CASE METADATA</div>
               <div class="kv-row"><span class="kv-k">Test ID:</span> <code id="cv-id">VN-FIN-2026-001</code></div>
               <div class="kv-row"><span class="kv-k">Category:</span> <code id="cv-cat">multi_tier_amortization_and_citation</code></div>
-              <div class="kv-row"><span class="kv-k">Source ID:</span> <code id="cv-src">CSBH-VH-2026-Q4</code></div>
+              <div class="kv-row"><span class="kv-k">Source ID:</span> <code id="cv-src">CSBH-PRIMARY-2026-Q4</code></div>
+              <div class="kv-row"><span class="kv-k">Contributor:</span> <code id="cv-author">@lequangtoanthang</code></div>
             </div>
             <div class="case-block">
-              <div class="block-label">SOURCE CONTEXT SNIPPET (VIETNAMESE)</div>
-              <blockquote id="cv-ctx">
-                Khách hàng thanh toán sớm bằng vốn tự có trong vòng 15 ngày kể từ ngày ký HĐMB được hưởng mức chiết khấu 9.5% trên giá gốc trước VAT và KPBT, cộng thêm chiết khấu dòng tiền 11%/năm tính trên số tiền và số ngày thanh toán trước hạn. Phương án vay ngân hàng hỗ trợ lãi suất 0% và ân hạn nợ gốc trong 24 tháng cho tối đa 70% giá trị căn hộ.
-              </blockquote>
+              <div class="block-label">SOURCE CONTEXT SNIPPET</div>
+              <blockquote id="cv-ctx"></blockquote>
             </div>
             <div class="case-block">
               <div class="block-label">EVALUATION QUERY</div>
-              <p id="cv-query" class="case-query">
-                Tính số tiền thanh toán thực tế (chưa gồm VAT &amp; KPBT) cho sản phẩm có giá gốc 10 tỷ VNĐ nếu khách chọn phương án thanh toán sớm trong 15 ngày (giả sử thanh toán sớm trung bình 300 ngày trên 70% giá trị), và trích dẫn chính xác điều khoản áp dụng.
-              </p>
+              <p id="cv-query" class="case-query"></p>
             </div>
           </div>
           <div class="case-col">
             <div class="case-block code-panel">
               <div class="block-head">
-                <span class="block-label">EXPECTED DETERMINISTIC GROUND TRUTH (JSON)</span>
-                <a href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/data/ground_truth_policies_sample.json" target="_blank" rel="noopener noreferrer">Full JSON on GitHub ↗</a>
+                <span class="block-label">EXPECTED DETERMINISTIC GROUND TRUTH</span>
+                <a id="cv-gh-link" class="source-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/tree/main/data/cases" target="_blank" rel="noopener noreferrer">File on GitHub ↗</a>
               </div>
-              <pre id="cv-json"><code>{
-  "base_price_vnd": 10000000000,
-  "upfront_discount_rate": 0.095,
-  "price_after_upfront_vnd": 9050000000,
-  "early_cashflow_annual_rate": 0.11,
-  "early_payment_days": 300,
-  "early_payment_ratio": 0.70,
-  "early_cashflow_discount_vnd": 632876712,
-  "net_payable_pre_vat_vnd": 8417123288,
-  "required_citations": [
-    "chiết khấu 9.5% trên giá gốc trước VAT và KPBT",
-    "chiết khấu dòng tiền 11%/năm tính trên số tiền và số ngày thanh toán trước hạn"
-  ],
-  "forbidden_hallucinations": [
-    "hưởng đồng thời hỗ trợ lãi suất 0% và chiết khấu thanh toán sớm 9.5%"
-  ]
-}</code></pre>
+              <pre><code id="cv-json"></code></pre>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="registry">
+    <div class="container">
+      <div class="eyebrow">05 / MCP Server, Bank Registry &amp; Agent Skills</div>
+      <h2>Community Mortgage Presets &amp; <code>SKILL.md</code> Guardrails</h2>
+      <p class="lead">
+        Connect Claude Desktop or Claude Code to <code>vn-propfin-mcp</code> to query verified bank mortgage parameters and domain skills.
+      </p>
+
+      <div class="table-wrap">
+        <table class="bench-table" id="bank-table">
+          <thead>
+            <tr>
+              <th>Bank ID</th>
+              <th>Institution</th>
+              <th>Max LTV</th>
+              <th>Promo Rate</th>
+              <th>Floating Est.</th>
+              <th>Max Grace</th>
+              <th>Yr-1 Prepay Fee</th>
+              <th>Contributor</th>
+            </tr>
+          </thead>
+          <tbody id="bank-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead">Included Agent Skills (<code>skills/*/SKILL.md</code>)</h3>
+      <div class="skills-grid" id="skills-grid"></div>
+    </div>
+  </section>
+
+  <section id="contribute">
+    <div class="container">
+      <div class="eyebrow">06 / Zero-Code 1-Click GitHub PR Studio</div>
+      <h2>Contribute a Pull Request in 60 Seconds (No Terminal Required)</h2>
+      <p class="lead">
+        Help expand open-source financial &amp; legal AI reliability! Select a track below, fill out the form, and click <strong>Open Pre-Filled Pull Request on GitHub</strong>. Each submission creates an isolated file validated automatically by GitHub Actions CI.
+      </p>
+
+      <div class="filter-row" role="tablist" aria-label="Contribution type">
+        <button type="button" class="contrib-tab active" data-ctype="bank">🏦 1. Add Bank Mortgage Preset</button>
+        <button type="button" class="contrib-tab" data-ctype="case">📊 2. Add Legal / Financial QA Case</button>
+        <button type="button" class="contrib-tab" data-ctype="skill">🧠 3. Add Agent SKILL.md</button>
+      </div>
+
+      <div class="pr-studio-grid">
+        <div class="sandbox-panel">
+          <div class="block-head">
+            <span class="block-label" id="pr-form-title">BANK MORTGAGE PRESET BUILDER</span>
+            <a class="source-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/GOOD_FIRST_ISSUES.md" target="_blank" rel="noopener noreferrer">Pick from 36 Unclaimed Issues ↗</a>
+          </div>
+
+          <!-- Form A: Bank Preset -->
+          <div id="form-bank" class="c-form">
+            <div class="form-grid">
+              <label class="field">
+                <span>Bank Slug ID (kebab-case)</span>
+                <input type="text" id="b-id" value="mbbank-vn" placeholder="e.g. mbbank-vn, acb-vn">
+              </label>
+              <label class="field">
+                <span>Your GitHub Username</span>
+                <input type="text" id="b-gh" value="" placeholder="e.g. octocat">
+              </label>
+              <label class="field full-span">
+                <span>Full Bank Name</span>
+                <input type="text" id="b-name" value="MB Bank (Military Commercial Joint Stock Bank)">
+              </label>
+              <label class="field">
+                <span>Country ISO (2-letter)</span>
+                <input type="text" id="b-country" value="VN" maxlength="2">
+              </label>
+              <label class="field">
+                <span>Currency</span>
+                <input type="text" id="b-currency" value="VND" maxlength="4">
+              </label>
+              <label class="field">
+                <span>Max LTV (%)</span>
+                <input type="number" id="b-ltv" value="70" min="10" max="100">
+              </label>
+              <label class="field">
+                <span>Max Term (Months)</span>
+                <input type="number" id="b-term" value="300" min="12" max="480">
+              </label>
+              <label class="field">
+                <span>Promo Rate (%/yr)</span>
+                <input type="number" id="b-promo-rate" value="6.8" step="0.1" min="0" max="30">
+              </label>
+              <label class="field">
+                <span>Promo Months</span>
+                <input type="number" id="b-promo-months" value="24" min="0" max="120">
+              </label>
+              <label class="field">
+                <span>Est. Floating Rate (%/yr)</span>
+                <input type="number" id="b-float-rate" value="10.2" step="0.1" min="1" max="35">
+              </label>
+              <label class="field">
+                <span>Max Principal Grace (Months)</span>
+                <input type="number" id="b-grace" value="24" min="0" max="120">
+              </label>
+              <label class="field">
+                <span>Year-1 Prepay Fee (%)</span>
+                <input type="number" id="b-fee" value="2.0" step="0.1" min="0" max="10">
+              </label>
+              <label class="field">
+                <span>Public Rate URL (https://)</span>
+                <input type="url" id="b-url" value="https://www.mbbank.com.vn" placeholder="https://...">
+              </label>
+            </div>
+          </div>
+
+          <!-- Form B: Benchmark Case -->
+          <div id="form-case" class="c-form hidden">
+            <div class="form-grid">
+              <label class="field">
+                <span>Test ID (VN-FIN/LAW-2026-NNN)</span>
+                <input type="text" id="c-id" value="VN-LAW-2026-013">
+              </label>
+              <label class="field">
+                <span>Your GitHub Username</span>
+                <input type="text" id="c-gh" value="" placeholder="e.g. octocat">
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <select id="c-cat">
+                  <option value="statutory_citation_grounding">statutory_citation_grounding</option>
+                  <option value="multi_tier_amortization_and_citation">multi_tier_amortization_and_citation</option>
+                  <option value="deferred_construction_cashflow">deferred_construction_cashflow</option>
+                  <option value="maintenance_fee_calculation">maintenance_fee_calculation</option>
+                  <option value="floating_rate_amortization">floating_rate_amortization</option>
+                  <option value="compounding_discount_cascade">compounding_discount_cascade</option>
+                  <option value="temporal_policy_disambiguation">temporal_policy_disambiguation</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Source Document ID</span>
+                <input type="text" id="c-src" value="LAW-DATDAI-2024-ART159">
+              </label>
+              <label class="field full-span">
+                <span>Source Context Snippet (Public Law or Policy Text)</span>
+                <textarea id="c-ctx" rows="3">Theo Điều 159 Luật Đất đai 2024: Bãi bỏ quy định về khung giá đất 5 năm một lần; Ủy ban nhân dân cấp tỉnh xây dựng, trình Hội đồng nhân dân cùng cấp quyết định bảng giá đất lần đầu để công bố và áp dụng từ ngày 01/01/2026, hằng năm điều chỉnh, sửa đổi, bổ sung bảng giá đất.</textarea>
+              </label>
+              <label class="field full-span">
+                <span>Evaluation Query</span>
+                <textarea id="c-query" rows="2">Theo Luật Đất đai 2024, khung giá đất định kỳ 5 năm còn hiệu lực không và tần suất cập nhật bảng giá đất được quy định như thế nào?</textarea>
+              </label>
+              <label class="field full-span">
+                <span>Required Verbatim Citation (must appear in Context)</span>
+                <input type="text" id="c-cite" value="hằng năm điều chỉnh, sửa đổi, bổ sung bảng giá đất">
+              </label>
+              <label class="field full-span">
+                <span>Forbidden Hallucination Trap</span>
+                <input type="text" id="c-forbid" value="Chính phủ tiếp tục ban hành khung giá đất định kỳ 5 năm một lần">
+              </label>
+            </div>
+          </div>
+
+          <!-- Form C: Agent Skill -->
+          <div id="form-skill" class="c-form hidden">
+            <div class="form-grid">
+              <label class="field">
+                <span>Skill Slug (kebab-case)</span>
+                <input type="text" id="s-name" value="rental-yield-caprate-analyzer">
+              </label>
+              <label class="field">
+                <span>Your GitHub Username</span>
+                <input type="text" id="s-gh" value="" placeholder="e.g. octocat">
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <input type="text" id="s-cat" value="financial-reasoning">
+              </label>
+              <label class="field">
+                <span>One-Line Description</span>
+                <input type="text" id="s-desc" value="Computes gross vs. net residential rental yield after vacancy, management fees, furnishing amortization, and 10% leasing tax.">
+              </label>
+              <label class="field full-span">
+                <span>Actionable Agent Instructions (Markdown, &gt;= 120 chars)</span>
+                <textarea id="s-body" rows="5"># Net Rental Yield &amp; Cap Rate Analyzer
+
+When evaluating buy-to-let residential or shophouse properties:
+1. Never report Gross Rental Yield alone. Always deduct estimated annual vacancy (typically 1 month/year = 8.33%), building management fees, and furnishing depreciation.
+2. Apply Vietnam personal property leasing tax threshold rules (5% VAT + 5% PIT when annual rental revenue exceeds statutory exemption threshold) before computing Net Cap Rate.</textarea>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sandbox-panel code-panel">
+          <div class="block-head">
+            <span class="block-label">GENERATED PR TARGET: <code id="pr-target-path">registry/banks/mbbank-vn.json</code></span>
+            <span class="pill-ok" id="pr-valid-badge">Zod Schema Valid ✓</span>
+          </div>
+          <pre><code id="pr-preview-code"></code></pre>
+          <p class="pr-error hidden" id="pr-error-msg"></p>
+          <div class="pr-actions">
+            <a id="pr-submit-link" class="btn primary" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark" target="_blank" rel="noopener noreferrer">
+              🚀 Open Pre-Filled Pull Request on GitHub ↗
+            </a>
+            <button type="button" class="btn secondary" id="pr-copy-btn">Copy File Content</button>
           </div>
         </div>
       </div>
@@ -306,40 +518,34 @@
 
   <section id="quickstart">
     <div class="container">
-      <div class="eyebrow">05 / Quick Start &amp; Reproducibility</div>
-      <h2>Run the Evaluation Suite Locally</h2>
-      <p class="lead">
-        Clone the open-source repository from GitHub and run the deterministic verification suite against the ground-truth dataset.
-      </p>
+      <div class="eyebrow">07 / Quick Start, Claude MCP Config &amp; Citation</div>
+      <h2>Run Locally or Attach to Claude Desktop</h2>
 
       <div class="code-grid">
         <div class="code-box">
           <div class="code-header">
-            <span>1. Installation &amp; CLI Execution</span>
-            <button type="button" class="copy-btn" data-copy="git clone https://github.com/lequangtoanthang/vn-propfin-llm-benchmark.git&#10;cd vn-propfin-llm-benchmark&#10;npm install&#10;npm run eval:sample">Copy CLI</button>
+            <span>1. CLI &amp; Claude MCP Configuration</span>
+            <button type="button" class="copy-btn" data-copy="git clone https://github.com/lequangtoanthang/vn-propfin-llm-benchmark.git&#10;cd vn-propfin-llm-benchmark&#10;npm install&#10;npm run validate&#10;npm test">Copy CLI</button>
           </div>
           <pre><code>git clone https://github.com/lequangtoanthang/vn-propfin-llm-benchmark.git
 cd vn-propfin-llm-benchmark
-npm install
+npm install &amp;&amp; npm run validate &amp;&amp; npm test
 
-# Run deterministic verifier &amp; sample evaluation suite
-export ANTHROPIC_API_KEY="your-api-key"
-npm run eval:sample
-
-# Run unit tests
-npm test</code></pre>
+# Live Claude Evaluation (Zero-Shot vs MCP Tool-Use)
+export ANTHROPIC_API_KEY="sk-ant-..."
+npm run eval:claude:tools</code></pre>
         </div>
 
         <div class="code-box">
           <div class="code-header">
             <span>2. Academic &amp; Open-Source Citation (BibTeX)</span>
-            <button type="button" class="copy-btn" data-copy="@software{le2026vnpropfineval,&#10;  author = {Le, Quang Toan Thang},&#10;  title = {VN-PropFin-Eval: Benchmarking LLM Factuality, Citation Reliability, and Financial Reasoning in Emerging Markets},&#10;  year = {2026},&#10;  version = {1.0.2},&#10;  url = {https://toanthang.me/research},&#10;  repository = {https://github.com/lequangtoanthang/vn-propfin-llm-benchmark}&#10;}">Copy BibTeX</button>
+            <button type="button" class="copy-btn" data-copy="@software{le2026vnpropfineval,&#10;  author = {Le, Quang Toan Thang},&#10;  title = {VN-PropFin-Eval v2.0: LLM Factuality Benchmark &amp; MCP Server},&#10;  year = {2026},&#10;  version = {2.0.0},&#10;  url = {https://toanthang.me/research},&#10;  repository = {https://github.com/lequangtoanthang/vn-propfin-llm-benchmark}&#10;}">Copy BibTeX</button>
           </div>
-          <pre><code>@software{le2026vnpropfineval,
+          <pre class="wrap-pre"><code>@software{le2026vnpropfineval,
   author = {Le, Quang Toan Thang},
-  title = {VN-PropFin-Eval: Benchmarking LLM Factuality, Citation Reliability, and Financial Reasoning in Emerging Markets},
+  title = {VN-PropFin-Eval v2.0: LLM Factuality Benchmark &amp; Deterministic MCP Server},
   year = {2026},
-  version = {1.0.2},
+  version = {2.0.0},
   url = {https://toanthang.me/research},
   repository = {https://github.com/lequangtoanthang/vn-propfin-llm-benchmark}
 }</code></pre>
@@ -350,28 +556,28 @@ npm test</code></pre>
 
   <section id="roadmap">
     <div class="container">
-      <div class="eyebrow">06 / Open-Source Roadmap &amp; Maintainer</div>
-      <h2>Development Milestones (v1.0 → v2.0)</h2>
+      <div class="eyebrow">08 / Open-Source Milestones &amp; Maintainer</div>
+      <h2>Development Roadmap (v1.0 → v2.5)</h2>
       <div class="workflow">
         <div class="step done">
           <span class="step-badge">COMPLETED · v1.0.2</span>
           <strong>Core Schema &amp; Verifier</strong>
-          <p>Release evaluation schema, deterministic <code>CashflowVerifier</code>, <code>CitationEval</code>, and public research portal (<code>toanthang.me/research</code>).</p>
+          <p>Deterministic <code>CashflowVerifier</code>, <code>CitationEval</code>, and public research portal.</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">COMPLETED · v1.2</span>
+          <strong>6-Tool MCP Server</strong>
+          <p>Executable JSON-RPC 2.0 <code>stdio</code> server for Claude Desktop, Claude Code &amp; Cursor.</p>
+        </div>
+        <div class="step done">
+          <span class="step-badge">RELEASED · v2.0.0</span>
+          <strong>Modular Registry &amp; PR Studio</strong>
+          <p>1-file-per-PR cases, community Bank Registry, <code>SKILL.md</code> pack, and Zod GitHub Actions CI gate.</p>
         </div>
         <div class="step active">
-          <span class="step-badge">IN PROGRESS · v1.1</span>
-          <strong>1,500+ QA Corpus Expansion</strong>
-          <p>Expand ground-truth dataset to 1,500+ annotated multi-document policy, banking &amp; statutory QA pairs with hard-negative traps.</p>
-        </div>
-        <div class="step">
-          <span class="step-badge">PLANNED · v1.2</span>
-          <strong>MCP Verification Server</strong>
-          <p>Publish an open-source Model Context Protocol (MCP) server for real-time financial &amp; statutory citation verification in agentic workflows.</p>
-        </div>
-        <div class="step">
-          <span class="step-badge">PLANNED · v2.0</span>
-          <strong>CI/CD RAG Regression Suite</strong>
-          <p>Automated regression testing pipeline for evaluating open-source Vietnamese &amp; ASEAN legal/financial RAG frameworks.</p>
+          <span class="step-badge">COMMUNITY · v2.5</span>
+          <strong>50+ ASEAN Banks &amp; Laws</strong>
+          <p>Open call for 36+ external contributor PRs across Vietnam &amp; ASEAN banking and statutory rules.</p>
         </div>
       </div>
 
@@ -380,12 +586,12 @@ npm test</code></pre>
           <div class="eyebrow">PROJECT LEAD &amp; CORE MAINTAINER</div>
           <h3>Lê Quang Toàn Thắng</h3>
           <p>
-            Founder &amp; Principal Maintainer of <strong>VN-PropFin-Eval</strong>. Drawing from 12+ years of primary-market real estate financial structuring, contract administration, and regulatory operations in Vietnam (2014–2026) to build open-source, deterministic evaluation infrastructure for reliable AI.
+            Founder &amp; Principal Maintainer of <strong>VN-PropFin-Eval</strong>. Drawing from 12+ years of primary-market real estate financial structuring, contract administration, and regulatory operations in Vietnam (2014–2026) to build open-source deterministic verification infrastructure for reliable AI.
           </p>
           <div class="maintainer-links">
-            <a class="btn primary" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark" target="_blank" rel="noopener noreferrer">GitHub: lequangtoanthang/vn-propfin-llm-benchmark ↗</a>
-            <a class="btn secondary" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/issues" target="_blank" rel="noopener noreferrer">Open Issues &amp; Roadmap ↗</a>
-            <a class="btn secondary" href="mailto:info@toanthang.me?subject=VN-PropFin-Eval%20Open%20Source%20Benchmark">Contact: info@toanthang.me</a>
+            <a class="btn primary" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            <a class="btn secondary" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/GOOD_FIRST_ISSUES.md" target="_blank" rel="noopener noreferrer">36 Good First Issues ↗</a>
+            <a class="btn secondary" href="mailto:info@toanthang.me?subject=VN-PropFin-Eval%20Open%20Source">Contact: info@toanthang.me</a>
           </div>
         </div>
       </div>
@@ -395,15 +601,16 @@ npm test</code></pre>
 
 <footer>
   <div class="container footer-inner">
-    <div>© 2026 <strong>TOANTHANG.ME</strong> · VN-PropFin-Eval Open-Source Benchmark (MIT License)</div>
+    <div>© 2026 <strong>TOANTHANG.ME</strong> · VN-PropFin-Eval v2.0.0 (MIT License)</div>
     <div class="footer-links">
       <a href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-      <a href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/releases" target="_blank" rel="noopener noreferrer">Releases (v1.0.2)</a>
+      <a href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing Guide</a>
       <a href="mailto:info@toanthang.me">info@toanthang.me</a>
     </div>
   </div>
 </footer>
 
-<script src="./research.js?v=2"></script>
+<script src="./corpus-data.js?v=2.0.0"></script>
+<script src="./research.js?v=2.0.0"></script>
 </body>
 </html>

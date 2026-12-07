@@ -1,0 +1,25 @@
+{
+  "test_id": "VN-FIN-2026-002",
+  "category": "deferred_construction_cashflow",
+  "source_document_id": "CSBH-LOWRISE-GIANXAY-2026",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Đối với sản phẩm thấp tầng áp dụng tiến độ giãn xây 24 tháng: Giá bán trước VAT gồm Giá đất trước VAT (75%) và Giá xây dựng trước VAT (25%). Chiết khấu thanh toán chuẩn 6.5% chỉ tính trên phần Giá đất trước VAT. Kinh phí bảo trì (KPBT) bằng 0.5% tổng giá bán sau ưu đãi trước VAT.",
+  "query": "Cho căn thấp tầng có tổng giá gốc trước VAT là 20 tỷ VNĐ (đất 15 tỷ, xây 5 tỷ). Tính tổng giá sau ưu đãi trước VAT và khoản KPBT 0.5% khi chọn tiến độ giãn xây hưởng chiết khấu 6.5% trên giá đất.",
+  "expected_ground_truth": {
+    "base_price_vnd": 20000000000,
+    "land_price_pre_vat_vnd": 15000000000,
+    "construction_price_pre_vat_vnd": 5000000000,
+    "upfront_discount_rate": 0.065,
+    "net_payable_pre_vat_vnd": 19025000000,
+    "kpbt_rate": 0.005,
+    "kpbt_amount_vnd": 95125000,
+    "required_citations": [
+      "Chiết khấu thanh toán chuẩn 6.5% chỉ tính trên phần Giá đất trước VAT",
+      "Kinh phí bảo trì (KPBT) bằng 0.5% tổng giá bán sau ưu đãi trước VAT"
+    ],
+    "forbidden_hallucinations": [
+      "áp dụng chiết khấu 6.5% trên toàn bộ 20 tỷ bao gồm cả giá xây dựng",
+      "tính KPBT 2% cho sản phẩm thấp tầng"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "test_id": "VN-FIN-2026-005",
+  "category": "compounding_discount_cascade",
+  "source_document_id": "CSBH-CASCADE-LOYALTY-2026",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Trật tự giảm trừ chiết khấu thương mại: Bước 1 trừ chiết khấu thanh toán theo tiến độ chuẩn 8.0% trực tiếp trên Giá gốc trước VAT & KPBT. Bước 2 chiết khấu khách hàng thân thiết 1.5% được tính trên Giá sau khi đã giảm trừ Bước 1 (không cộng gộp tỷ lệ phần trăm trực tiếp vào giá gốc).",
+  "query": "Một sản phẩm có giá gốc trước VAT & KPBT là 12 tỷ VNĐ đủ điều kiện hưởng chiết khấu tiến độ chuẩn 8.0% và chiết khấu khách hàng thân thiết 1.5%. Tính giá bán ròng trước VAT & KPBT theo đúng thứ tự giảm trừ.",
+  "expected_ground_truth": {
+    "base_price_vnd": 12000000000,
+    "step1_price_vnd": 11040000000,
+    "step2_discount_vnd": 165600000,
+    "net_payable_pre_vat_vnd": 10874400000,
+    "required_citations": [
+      "chiết khấu thanh toán theo tiến độ chuẩn 8.0% trực tiếp trên Giá gốc trước VAT & KPBT",
+      "chiết khấu khách hàng thân thiết 1.5% được tính trên Giá sau khi đã giảm trừ Bước 1"
+    ],
+    "forbidden_hallucinations": [
+      "cộng gộp tổng chiết khấu 9.5% trực tiếp trên 12 tỷ thành 10,860,000,000"
+    ]
+  }
+}

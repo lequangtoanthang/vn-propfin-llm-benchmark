@@ -6,6 +6,11 @@ export {
   DeferredConstructionResult,
   GracePeriodAmortizationParams,
   GracePeriodAmortizationResult,
+  PaymentScheduleNpvParams,
+  PaymentOptionNpvSummary,
+  PaymentScheduleNpvResult,
+  StatutoryClosingTaxParams,
+  StatutoryClosingTaxResult,
 } from "./cashflow_verifier.js";
 
 export {
@@ -17,4 +22,20 @@ export {
   BenchmarkSummary,
 } from "./evaluator.js";
 
-export { VN_PROPFIN_MCP_TOOLS, McpToolDefinition, executeMcpToolCall } from "./mcp_server.js";
+export {
+  BenchmarkCaseSchema,
+  BankPresetSchema,
+  BankPreset,
+  AgentSkillEntry,
+  ValidationReport,
+  parseSkillMarkdown,
+  loadAndValidateRepository,
+} from "./registry_validator.js";
+
+export {
+  VN_PROPFIN_MCP_TOOLS,
+  McpToolDefinition,
+  JsonRpcRequest,
+  executeMcpToolCall,
+  handleMcpJsonRpc,
+} from "./mcp_server.js";

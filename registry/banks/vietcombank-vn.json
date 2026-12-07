@@ -1,0 +1,16 @@
+{
+  "id": "vietcombank-vn",
+  "bank_name": "Vietcombank (Joint Stock Commercial Bank for Foreign Trade of Vietnam)",
+  "country_code": "VN",
+  "currency": "VND",
+  "max_ltv_rate": 0.7,
+  "max_term_months": 300,
+  "promo_fixed_rate_annual": 0.065,
+  "promo_months": 24,
+  "floating_rate_estimate_annual": 0.095,
+  "max_grace_principal_months": 24,
+  "early_repayment_fee_year1_rate": 0.01,
+  "updated_at": "2026-12-01",
+  "source_url": "https://www.vietcombank.com.vn",
+  "contributor_github": "lequangtoanthang"
+}

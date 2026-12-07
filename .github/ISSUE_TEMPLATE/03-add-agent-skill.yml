@@ -1,0 +1,18 @@
+name: "🧠 Add Agent SKILL.md Playbook (Good First Issue)"
+description: "Contribute a domain SKILL.md instruction skill for Claude Code, Cursor, or Antigravity"
+title: "[Agent Skill]: Add skills/<skill-slug>/SKILL.md"
+labels: ["good first issue", "agent-skills", "help wanted"]
+body:
+  - type: input
+    id: skill_slug
+    attributes:
+      label: Skill Directory Slug (kebab-case)
+      placeholder: "e.g. rental-yield-caprate-analyzer"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What LLM hallucination or workflow does this SKILL.md solve?
+    validations:
+      required: true

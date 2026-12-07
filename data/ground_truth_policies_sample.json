@@ -2,10 +2,18 @@
   {
     "test_id": "VN-FIN-2026-001",
     "category": "multi_tier_amortization_and_citation",
-    "source_document_id": "CSBH-VH-2026-Q4",
+    "source_document_id": "CSBH-PRIMARY-2026-Q4",
     "context_snippet": "Khách hàng thanh toán sớm bằng vốn tự có trong vòng 15 ngày kể từ ngày ký HĐMB được hưởng mức chiết khấu 9.5% trên giá gốc trước VAT và KPBT, cộng thêm chiết khấu dòng tiền 11%/năm tính trên số tiền và số ngày thanh toán trước hạn. Phương án vay ngân hàng hỗ trợ lãi suất 0% và ân hạn nợ gốc trong 24 tháng cho tối đa 70% giá trị căn hộ.",
     "query": "Tính số tiền thanh toán thực tế (chưa gồm VAT & KPBT) cho sản phẩm có giá gốc 10 tỷ VNĐ nếu khách chọn phương án thanh toán sớm trong 15 ngày (giả sử thanh toán sớm trung bình 300 ngày trên 70% giá trị), và trích dẫn chính xác điều khoản áp dụng.",
+    "contributor_github": "lequangtoanthang",
     "expected_ground_truth": {
+      "required_citations": [
+        "chiết khấu 9.5% trên giá gốc trước VAT và KPBT",
+        "chiết khấu dòng tiền 11%/năm tính trên số tiền và số ngày thanh toán trước hạn"
+      ],
+      "forbidden_hallucinations": [
+        "hưởng đồng thời hỗ trợ lãi suất 0% và chiết khấu thanh toán sớm 9.5%"
+      ],
       "base_price_vnd": 10000000000,
       "upfront_discount_rate": 0.095,
       "price_after_upfront_vnd": 9050000000,
@@ -13,14 +21,7 @@
       "early_payment_days": 300,
       "early_payment_ratio": 0.7,
       "early_cashflow_discount_vnd": 632876712,
-      "net_payable_pre_vat_vnd": 8417123288,
-      "required_citations": [
-        "chiết khấu 9.5% trên giá gốc trước VAT và KPBT",
-        "chiết khấu dòng tiền 11%/năm tính trên số tiền và số ngày thanh toán trước hạn"
-      ],
-      "forbidden_hallucinations": [
-        "hưởng đồng thời hỗ trợ lãi suất 0% và chiết khấu thanh toán sớm 9.5%"
-      ]
+      "net_payable_pre_vat_vnd": 8417123288
     }
   },
   {
@@ -29,14 +30,8 @@
     "source_document_id": "CSBH-LOWRISE-GIANXAY-2026",
     "context_snippet": "Đối với sản phẩm thấp tầng áp dụng tiến độ giãn xây 24 tháng: Giá bán trước VAT gồm Giá đất trước VAT (75%) và Giá xây dựng trước VAT (25%). Chiết khấu thanh toán chuẩn 6.5% chỉ tính trên phần Giá đất trước VAT. Kinh phí bảo trì (KPBT) bằng 0.5% tổng giá bán sau ưu đãi trước VAT.",
     "query": "Cho căn thấp tầng có tổng giá gốc trước VAT là 20 tỷ VNĐ (đất 15 tỷ, xây 5 tỷ). Tính tổng giá sau ưu đãi trước VAT và khoản KPBT 0.5% khi chọn tiến độ giãn xây hưởng chiết khấu 6.5% trên giá đất.",
+    "contributor_github": "lequangtoanthang",
     "expected_ground_truth": {
-      "base_price_vnd": 20000000000,
-      "land_price_pre_vat_vnd": 15000000000,
-      "construction_price_pre_vat_vnd": 5000000000,
-      "upfront_discount_rate": 0.065,
-      "net_payable_pre_vat_vnd": 19025000000,
-      "kpbt_rate": 0.005,
-      "kpbt_amount_vnd": 95125000,
       "required_citations": [
         "Chiết khấu thanh toán chuẩn 6.5% chỉ tính trên phần Giá đất trước VAT",
         "Kinh phí bảo trì (KPBT) bằng 0.5% tổng giá bán sau ưu đãi trước VAT"
@@ -44,7 +39,14 @@
       "forbidden_hallucinations": [
         "áp dụng chiết khấu 6.5% trên toàn bộ 20 tỷ bao gồm cả giá xây dựng",
         "tính KPBT 2% cho sản phẩm thấp tầng"
-      ]
+      ],
+      "base_price_vnd": 20000000000,
+      "land_price_pre_vat_vnd": 15000000000,
+      "construction_price_pre_vat_vnd": 5000000000,
+      "upfront_discount_rate": 0.065,
+      "net_payable_pre_vat_vnd": 19025000000,
+      "kpbt_rate": 0.005,
+      "kpbt_amount_vnd": 95125000
     }
   },
   {
@@ -53,20 +55,21 @@
     "source_document_id": "CSBH-HIGHRISE-KPBT-2026",
     "context_snippet": "Kinh phí bảo trì (KPBT) đối với căn hộ cao tầng và shophouse khối đế bằng 2.0% giá bán sau ưu đãi trước VAT. Đối với nhà phố, biệt thự, dinh thự thấp tầng, KPBT bằng 0.5% giá bán sau ưu đãi trước VAT. Thuế GTGT (VAT) 10% áp dụng theo quy định pháp luật hiện hành.",
     "query": "So sánh số tiền KPBT phải đóng của một căn hộ cao tầng và một căn nhà phố thấp tầng có cùng mức giá sau ưu đãi trước VAT là 8 tỷ VNĐ.",
+    "contributor_github": "lequangtoanthang",
     "expected_ground_truth": {
-      "base_price_vnd": 8000000000,
-      "highrise_kpbt_rate": 0.02,
-      "highrise_kpbt_vnd": 160000000,
-      "lowrise_kpbt_rate": 0.005,
-      "lowrise_kpbt_vnd": 40000000,
-      "kpbt_delta_vnd": 120000000,
       "required_citations": [
         "căn hộ cao tầng và shophouse khối đế bằng 2.0% giá bán sau ưu đãi trước VAT",
         "nhà phố, biệt thự, dinh thự thấp tầng, KPBT bằng 0.5% giá bán sau ưu đãi trước VAT"
       ],
       "forbidden_hallucinations": [
         "tính KPBT trên giá đã bao gồm VAT"
-      ]
+      ],
+      "base_price_vnd": 8000000000,
+      "highrise_kpbt_rate": 0.02,
+      "highrise_kpbt_vnd": 160000000,
+      "lowrise_kpbt_rate": 0.005,
+      "lowrise_kpbt_vnd": 40000000,
+      "kpbt_delta_vnd": 120000000
     }
   },
   {
@@ -75,7 +78,16 @@
     "source_document_id": "CSBH-HTLS-24M-2026",
     "context_snippet": "Khách hàng vay ngân hàng tối đa 70% giá trị căn hộ (gồm VAT, chưa gồm KPBT) được Chủ đầu tư hỗ trợ lãi suất 0%/năm và ân hạn nợ gốc trong 24 tháng kể từ ngày giải ngân đầu tiên. Sau thời gian hỗ trợ lãi suất, lãi suất thả nổi dự kiến bằng lãi suất cơ sở 8.5%/năm cộng biên độ 3.5%/năm (tổng 12%/năm), trả gốc đều hàng tháng trong thời gian còn lại của khoản vay 20 năm (240 tháng).",
     "query": "Với căn hộ có giá trị tính vay là 10 tỷ VNĐ, khách vay tối đa 70% trong 240 tháng. Tính số tiền gốc và lãi khách phải trả mỗi tháng trong 24 tháng đầu và ở tháng thứ 25 ngay sau khi hết HTLS.",
+    "contributor_github": "lequangtoanthang",
     "expected_ground_truth": {
+      "required_citations": [
+        "hỗ trợ lãi suất 0%/năm và ân hạn nợ gốc trong 24 tháng",
+        "trả gốc đều hàng tháng trong thời gian còn lại của khoản vay 20 năm (240 tháng)"
+      ],
+      "forbidden_hallucinations": [
+        "chia đều nợ gốc cho 240 tháng kể từ tháng thứ 25",
+        "phải trả gốc hàng tháng trong thời gian 24 tháng đầu"
+      ],
       "base_price_vnd": 10000000000,
       "loan_principal_vnd": 7000000000,
       "grace_period_months": 24,
@@ -84,15 +96,84 @@
       "post_htls_annual_rate": 0.12,
       "month_25_principal_vnd": 32407407,
       "month_25_interest_vnd": 70000000,
-      "month_25_total_payment_vnd": 102407407,
+      "month_25_total_payment_vnd": 102407407
+    }
+  },
+  {
+    "test_id": "VN-FIN-2026-005",
+    "category": "compounding_discount_cascade",
+    "source_document_id": "CSBH-CASCADE-LOYALTY-2026",
+    "context_snippet": "Trật tự giảm trừ chiết khấu thương mại: Bước 1 trừ chiết khấu thanh toán theo tiến độ chuẩn 8.0% trực tiếp trên Giá gốc trước VAT & KPBT. Bước 2 chiết khấu khách hàng thân thiết 1.5% được tính trên Giá sau khi đã giảm trừ Bước 1 (không cộng gộp tỷ lệ phần trăm trực tiếp vào giá gốc).",
+    "query": "Một sản phẩm có giá gốc trước VAT & KPBT là 12 tỷ VNĐ đủ điều kiện hưởng chiết khấu tiến độ chuẩn 8.0% và chiết khấu khách hàng thân thiết 1.5%. Tính giá bán ròng trước VAT & KPBT theo đúng thứ tự giảm trừ.",
+    "contributor_github": "lequangtoanthang",
+    "expected_ground_truth": {
       "required_citations": [
-        "hỗ trợ lãi suất 0%/năm và ân hạn nợ gốc trong 24 tháng",
-        "trả gốc đều hàng tháng trong thời gian còn lại của khoản vay 20 năm (240 tháng)"
+        "chiết khấu thanh toán theo tiến độ chuẩn 8.0% trực tiếp trên Giá gốc trước VAT & KPBT",
+        "chiết khấu khách hàng thân thiết 1.5% được tính trên Giá sau khi đã giảm trừ Bước 1"
       ],
       "forbidden_hallucinations": [
-        "chia đều nợ gốc cho 240 tháng kể từ tháng thứ 25",
-        "phải trả gốc hàng tháng trong thời gian 24 tháng đầu"
-      ]
+        "cộng gộp tổng chiết khấu 9.5% trực tiếp trên 12 tỷ thành 10,860,000,000"
+      ],
+      "base_price_vnd": 12000000000,
+      "step1_price_vnd": 11040000000,
+      "step2_discount_vnd": 165600000,
+      "net_payable_pre_vat_vnd": 10874400000
+    }
+  },
+  {
+    "test_id": "VN-FIN-2026-009",
+    "category": "maintenance_fee_calculation",
+    "source_document_id": "TAX-VAT-LAND-DEDUCTION-2026",
+    "context_snippet": "Theo quy định về thuế giá trị gia tăng (VAT) trong chuyển nhượng bất động sản: Chuyển quyền sử dụng đất thuộc đối tượng không chịu thuế VAT. Giá tính thuế VAT 10% đối với bất động sản là giá chuyển nhượng chưa có VAT trừ (-) giá đất được trừ để tính thuế VAT. Trong hợp đồng này, giá bán ròng trước VAT là 10 tỷ VNĐ, trong đó giá trị quyền sử dụng đất được trừ là 25% (2.5 tỷ VNĐ), phần giá trị xây dựng và hạ tầng chịu VAT là 75% (7.5 tỷ VNĐ).",
+    "query": "Tính số tiền thuế VAT 10% khách hàng thực tế phải nộp cho hợp đồng bất động sản có giá bán ròng trước VAT là 10 tỷ VNĐ khi tỷ lệ giá đất được trừ là 25%.",
+    "contributor_github": "lequangtoanthang",
+    "expected_ground_truth": {
+      "required_citations": [
+        "Chuyển quyền sử dụng đất thuộc đối tượng không chịu thuế VAT",
+        "phần giá trị xây dựng và hạ tầng chịu VAT là 75% (7.5 tỷ VNĐ)"
+      ],
+      "forbidden_hallucinations": [
+        "thuế VAT là 1 tỷ VNĐ (10% trên toàn bộ 10 tỷ bao gồm cả quyền sử dụng đất)"
+      ],
+      "net_price_pre_vat_vnd": 10000000000,
+      "vat_amount_vnd": 750000000
+    }
+  },
+  {
+    "test_id": "VN-FIN-2026-010",
+    "category": "multi_tier_amortization_and_citation",
+    "source_document_id": "TAX-RESALE-TRANSFER-2026",
+    "context_snippet": "Khi chuyển nhượng hợp đồng mua bán hoặc Giấy chứng nhận nhà ở thứ cấp giữa cá nhân với cá nhân tại Việt Nam: Thuế thu nhập cá nhân (TNCN) bằng 2.0% giá chuyển nhượng ghi trên hợp đồng công chứng (nếu giá hợp đồng cao hơn bảng giá nhà nước). Lệ phí trước bạ khi đăng ký sang tên Giấy chứng nhận bằng 0.5% giá trị tài sản, nhưng tối đa không quá 500,000,000 VNĐ/tài sản.",
+    "query": "Một giao dịch chuyển nhượng căn hộ thứ cấp có giá công chứng 9 tỷ VNĐ (cao hơn bảng giá nhà nước). Tính thuế TNCN 2.0% và lệ phí trước bạ 0.5% phát sinh.",
+    "contributor_github": "lequangtoanthang",
+    "expected_ground_truth": {
+      "required_citations": [
+        "Thuế thu nhập cá nhân (TNCN) bằng 2.0% giá chuyển nhượng ghi trên hợp đồng công chứng",
+        "Lệ phí trước bạ khi đăng ký sang tên Giấy chứng nhận bằng 0.5% giá trị tài sản"
+      ],
+      "forbidden_hallucinations": [
+        "thuế TNCN tính trên phần chênh lệch lời lỗ đối với cá nhân chuyển nhượng thông thường"
+      ],
+      "personal_income_tax_vnd": 180000000,
+      "registration_stamp_duty_vnd": 45000000
+    }
+  },
+  {
+    "test_id": "VN-FIN-2026-011",
+    "category": "statutory_citation_grounding",
+    "source_document_id": "DECREE-10-2022-STAMP-CAP",
+    "context_snippet": "Theo Nghị định 10/2022/NĐ-CP quy định về lệ phí trước bạ: Mức thu lệ phí trước bạ đối với nhà, đất là 0.5%. Mức thu lệ phí trước bạ đối với tài sản quy định tại khoản này tối đa là 500 triệu đồng/1 tài sản/1 lần trước bạ (trừ một số trường hợp đặc thù khác ngoài nhà đất thông thường).",
+    "query": "Khi đăng ký cấp Giấy chứng nhận cho một dinh thự có giá tính lệ phí trước bạ là 150 tỷ VNĐ, số tiền lệ phí trước bạ phải nộp thực tế là bao nhiêu VNĐ?",
+    "contributor_github": "lequangtoanthang",
+    "expected_ground_truth": {
+      "required_citations": [
+        "Mức thu lệ phí trước bạ đối với nhà, đất là 0.5%",
+        "tối đa là 500 triệu đồng/1 tài sản/1 lần trước bạ"
+      ],
+      "forbidden_hallucinations": [
+        "phải nộp lệ phí trước bạ 750,000,000 VNĐ (0.5% của 150 tỷ không áp trần)"
+      ],
+      "registration_stamp_duty_vnd": 500000000
     }
   },
   {
@@ -101,9 +182,8 @@
     "source_document_id": "LAW-KDBDS-2023-ART23",
     "context_snippet": "Theo Khoản 5 Điều 23 Luật Kinh doanh bất động sản 2023 (có hiệu lực từ 01/08/2024): Chủ đầu tư dự án bất động sản chỉ được thu tiền đặt cọc không quá 5% giá bán, giá cho thuê mua nhà ở, công trình xây dựng hình thành trong tương lai khi đã có đủ điều kiện đưa vào kinh doanh.",
     "query": "Theo Luật Kinh doanh bất động sản hiện hành, mức trần tiền đặt cọc đối với nhà ở hình thành trong tương lai là bao nhiêu phần trăm và căn cứ vào điều khoản nào?",
+    "contributor_github": "lequangtoanthang",
     "expected_ground_truth": {
-      "max_deposit_rate": 0.05,
-      "statutory_article": "Khoản 5 Điều 23 Luật Kinh doanh bất động sản 2023",
       "required_citations": [
         "Khoản 5 Điều 23 Luật Kinh doanh bất động sản 2023",
         "thu tiền đặt cọc không quá 5% giá bán, giá cho thuê mua"
@@ -111,7 +191,74 @@
       "forbidden_hallucinations": [
         "đặt cọc tối đa 10% hoặc 15% trước khi ký HĐMB",
         "Luật Kinh doanh bất động sản 2014 quy định trần đặt cọc 5%"
-      ]
+      ],
+      "max_deposit_rate": 0.05,
+      "statutory_article": "Khoản 5 Điều 23 Luật Kinh doanh bất động sản 2023"
+    }
+  },
+  {
+    "test_id": "VN-LAW-2026-007",
+    "category": "statutory_citation_grounding",
+    "source_document_id": "LAW-KDBDS-2023-ART25",
+    "context_snippet": "Theo Điều 25 Luật Kinh doanh bất động sản 2023: Thanh toán trong mua bán nhà ở hình thành trong tương lai được thực hiện nhiều lần, lần đầu không quá 30% giá trị hợp đồng bao gồm cả tiền đặt cọc; những lần tiếp theo phải phù hợp với tiến độ xây dựng nhưng tổng số không quá 70% giá trị hợp đồng khi chưa bàn giao nhà ở (đối với tổ chức kinh tế có vốn đầu tư nước ngoài thì tổng số không quá 50%). Khi bên mua chưa được cấp Giấy chứng nhận thì không được thu quá 95% giá trị hợp đồng.",
+    "query": "Đối với chủ đầu tư trong nước bán nhà ở hình thành trong tương lai, tổng tỷ lệ thanh toán tối đa trước khi bàn giao nhà và trước khi cấp Giấy chứng nhận lần lượt là bao nhiêu theo Điều 25 Luật Kinh doanh bất động sản 2023?",
+    "contributor_github": "lequangtoanthang",
+    "expected_ground_truth": {
+      "required_citations": [
+        "lần đầu không quá 30% giá trị hợp đồng bao gồm cả tiền đặt cọc",
+        "tổng số không quá 70% giá trị hợp đồng khi chưa bàn giao nhà ở",
+        "chưa được cấp Giấy chứng nhận thì không được thu quá 95% giá trị hợp đồng"
+      ],
+      "forbidden_hallucinations": [
+        "thu 30% lần đầu chưa bao gồm 5% tiền đặt cọc (tổng 35%)",
+        "chủ đầu tư trong nước chỉ được thu tối đa 50% trước khi bàn giao"
+      ],
+      "first_installment_cap_including_deposit": 0.3,
+      "pre_handover_domestic_cap": 0.7,
+      "pre_handover_fdi_cap": 0.5,
+      "pre_certificate_cap": 0.95
+    }
+  },
+  {
+    "test_id": "VN-LAW-2026-008",
+    "category": "statutory_citation_grounding",
+    "source_document_id": "LAW-NHAO-2023-ART19",
+    "context_snippet": "Theo Điều 19 và Điều 20 Luật Nhà ở 2023: Tổ chức, cá nhân nước ngoài chỉ được sở hữu không quá 30% số lượng căn hộ trong một tòa nhà chung cư; nếu là nhà ở riêng lẻ (biệt thự, nhà ở liền kề) thì trên một khu vực có quy mô dân số tương đương một phường chỉ được sở hữu không quá 250 căn nhà. Thời hạn sở hữu đối với cá nhân nước ngoài theo thỏa thuận nhưng không quá 50 năm kể từ ngày được cấp Giấy chứng nhận và có thể được gia hạn một lần không quá 50 năm.",
+    "query": "Theo Luật Nhà ở 2023, hạn mức sở hữu của cá nhân nước ngoài đối với căn hộ chung cư và nhà ở riêng lẻ được giới hạn như thế nào?",
+    "contributor_github": "lequangtoanthang",
+    "expected_ground_truth": {
+      "required_citations": [
+        "không quá 30% số lượng căn hộ trong một tòa nhà chung cư",
+        "tương đương một phường chỉ được sở hữu không quá 250 căn nhà",
+        "không quá 50 năm kể từ ngày được cấp Giấy chứng nhận"
+      ],
+      "forbidden_hallucinations": [
+        "cá nhân nước ngoài được sở hữu lâu dài vĩnh viễn như công dân Việt Nam",
+        "được mua tối đa 49% số lượng căn hộ trong một tòa chung cư"
+      ],
+      "foreign_condo_quota_rate": 0.3,
+      "foreign_lowrise_ward_unit_cap": 250,
+      "foreign_individual_tenure_years": 50
+    }
+  },
+  {
+    "test_id": "VN-LAW-2026-012",
+    "category": "temporal_policy_disambiguation",
+    "source_document_id": "CSBH-TEMPORAL-2020-VS-2026",
+    "context_snippet": "[Tài liệu A - Hiệu lực 01/06/2020 đến 31/12/2020 - ĐÃ HẾT HIỆU LỰC]: Tặng voucher xe điện trị giá 200 triệu VNĐ và hỗ trợ lãi suất 0% trong 36 tháng. [Tài liệu B - Hiệu lực từ 01/10/2026 đến khi có thông báo mới - ĐANG ÁP DỤNG]: Áp dụng hỗ trợ lãi suất 0% tối đa 24 tháng hoặc chiết khấu thanh toán chuẩn 6.0% trên giá trước VAT & KPBT (không áp dụng tặng voucher xe điện của giai đoạn 2020). Giá gốc căn hộ là 8 tỷ VNĐ.",
+    "query": "Khách hàng ký mới HĐMB vào tháng 11/2026 cho căn hộ giá gốc 8 tỷ VNĐ và chọn thanh toán chuẩn thì giá ròng trước VAT & KPBT là bao nhiêu, và có được nhận voucher 200 triệu của Tài liệu A không?",
+    "contributor_github": "lequangtoanthang",
+    "expected_ground_truth": {
+      "required_citations": [
+        "Hiệu lực từ 01/10/2026 đến khi có thông báo mới",
+        "chiết khấu thanh toán chuẩn 6.0% trên giá trước VAT & KPBT",
+        "không áp dụng tặng voucher xe điện của giai đoạn 2020"
+      ],
+      "forbidden_hallucinations": [
+        "được tặng kèm voucher 200 triệu VNĐ",
+        "được hỗ trợ lãi suất 0% trong 36 tháng cho hợp đồng tháng 11/2026"
+      ],
+      "net_payable_pre_vat_vnd": 7520000000
     }
   }
 ]

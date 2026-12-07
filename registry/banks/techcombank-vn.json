@@ -1,0 +1,16 @@
+{
+  "id": "techcombank-vn",
+  "bank_name": "Techcombank (Vietnam Technological and Commercial Joint Stock Bank)",
+  "country_code": "VN",
+  "currency": "VND",
+  "max_ltv_rate": 0.75,
+  "max_term_months": 420,
+  "promo_fixed_rate_annual": 0.068,
+  "promo_months": 24,
+  "floating_rate_estimate_annual": 0.105,
+  "max_grace_principal_months": 24,
+  "early_repayment_fee_year1_rate": 0.025,
+  "updated_at": "2026-12-01",
+  "source_url": "https://techcombank.com",
+  "contributor_github": "lequangtoanthang"
+}

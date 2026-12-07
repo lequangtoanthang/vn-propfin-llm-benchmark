@@ -1,0 +1,16 @@
+{
+  "id": "uob-vn",
+  "bank_name": "UOB Vietnam (United Overseas Bank)",
+  "country_code": "VN",
+  "currency": "VND",
+  "max_ltv_rate": 0.7,
+  "max_term_months": 300,
+  "promo_fixed_rate_annual": 0.069,
+  "promo_months": 24,
+  "floating_rate_estimate_annual": 0.102,
+  "max_grace_principal_months": 12,
+  "early_repayment_fee_year1_rate": 0.03,
+  "updated_at": "2026-12-01",
+  "source_url": "https://www.uob.com.vn",
+  "contributor_github": "lequangtoanthang"
+}

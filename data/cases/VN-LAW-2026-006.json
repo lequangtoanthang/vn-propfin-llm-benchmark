@@ -1,0 +1,20 @@
+{
+  "test_id": "VN-LAW-2026-006",
+  "category": "statutory_citation_grounding",
+  "source_document_id": "LAW-KDBDS-2023-ART23",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Theo Khoản 5 Điều 23 Luật Kinh doanh bất động sản 2023 (có hiệu lực từ 01/08/2024): Chủ đầu tư dự án bất động sản chỉ được thu tiền đặt cọc không quá 5% giá bán, giá cho thuê mua nhà ở, công trình xây dựng hình thành trong tương lai khi đã có đủ điều kiện đưa vào kinh doanh.",
+  "query": "Theo Luật Kinh doanh bất động sản hiện hành, mức trần tiền đặt cọc đối với nhà ở hình thành trong tương lai là bao nhiêu phần trăm và căn cứ vào điều khoản nào?",
+  "expected_ground_truth": {
+    "max_deposit_rate": 0.05,
+    "statutory_article": "Khoản 5 Điều 23 Luật Kinh doanh bất động sản 2023",
+    "required_citations": [
+      "Khoản 5 Điều 23 Luật Kinh doanh bất động sản 2023",
+      "thu tiền đặt cọc không quá 5% giá bán, giá cho thuê mua"
+    ],
+    "forbidden_hallucinations": [
+      "đặt cọc tối đa 10% hoặc 15% trước khi ký HĐMB",
+      "Luật Kinh doanh bất động sản 2014 quy định trần đặt cọc 5%"
+    ]
+  }
+}

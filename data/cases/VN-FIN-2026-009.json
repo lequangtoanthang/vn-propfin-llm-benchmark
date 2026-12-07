@@ -1,0 +1,19 @@
+{
+  "test_id": "VN-FIN-2026-009",
+  "category": "maintenance_fee_calculation",
+  "source_document_id": "TAX-VAT-LAND-DEDUCTION-2026",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Theo quy định về thuế giá trị gia tăng (VAT) trong chuyển nhượng bất động sản: Chuyển quyền sử dụng đất thuộc đối tượng không chịu thuế VAT. Giá tính thuế VAT 10% đối với bất động sản là giá chuyển nhượng chưa có VAT trừ (-) giá đất được trừ để tính thuế VAT. Trong hợp đồng này, giá bán ròng trước VAT là 10 tỷ VNĐ, trong đó giá trị quyền sử dụng đất được trừ là 25% (2.5 tỷ VNĐ), phần giá trị xây dựng và hạ tầng chịu VAT là 75% (7.5 tỷ VNĐ).",
+  "query": "Tính số tiền thuế VAT 10% khách hàng thực tế phải nộp cho hợp đồng bất động sản có giá bán ròng trước VAT là 10 tỷ VNĐ khi tỷ lệ giá đất được trừ là 25%.",
+  "expected_ground_truth": {
+    "net_price_pre_vat_vnd": 10000000000,
+    "vat_amount_vnd": 750000000,
+    "required_citations": [
+      "Chuyển quyền sử dụng đất thuộc đối tượng không chịu thuế VAT",
+      "phần giá trị xây dựng và hạ tầng chịu VAT là 75% (7.5 tỷ VNĐ)"
+    ],
+    "forbidden_hallucinations": [
+      "thuế VAT là 1 tỷ VNĐ (10% trên toàn bộ 10 tỷ bao gồm cả quyền sử dụng đất)"
+    ]
+  }
+}

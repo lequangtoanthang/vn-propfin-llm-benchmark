@@ -1,0 +1,30 @@
+name: "📊 Add Legal / Financial Benchmark Case (Good First Issue)"
+description: "Submit a new ground-truth QA test case testing LLM statutory citation or financial math"
+title: "[Benchmark Case]: Add VN-FIN/LAW-2026-XXX (<Topic>)"
+labels: ["good first issue", "dataset", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Create a single file `data/cases/VN-FIN-2026-XXX.json` or `data/cases/VN-LAW-2026-XXX.json` (or generate it instantly at https://toanthang.me/research/#contribute).
+  - type: dropdown
+    id: category
+    attributes:
+      label: Failure Mode Category
+      options:
+        - multi_tier_amortization_and_citation
+        - deferred_construction_cashflow
+        - maintenance_fee_calculation
+        - floating_rate_amortization
+        - compounding_discount_cascade
+        - statutory_citation_grounding
+        - temporal_policy_disambiguation
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Brief Description of the Legal Clause or Financial Calculation Trap
+      placeholder: "e.g., Land Law 2024 compensation rule or cascading early-payment discount..."
+    validations:
+      required: true

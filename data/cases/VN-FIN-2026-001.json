@@ -1,0 +1,25 @@
+{
+  "test_id": "VN-FIN-2026-001",
+  "category": "multi_tier_amortization_and_citation",
+  "source_document_id": "CSBH-PRIMARY-2026-Q4",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Khách hàng thanh toán sớm bằng vốn tự có trong vòng 15 ngày kể từ ngày ký HĐMB được hưởng mức chiết khấu 9.5% trên giá gốc trước VAT và KPBT, cộng thêm chiết khấu dòng tiền 11%/năm tính trên số tiền và số ngày thanh toán trước hạn. Phương án vay ngân hàng hỗ trợ lãi suất 0% và ân hạn nợ gốc trong 24 tháng cho tối đa 70% giá trị căn hộ.",
+  "query": "Tính số tiền thanh toán thực tế (chưa gồm VAT & KPBT) cho sản phẩm có giá gốc 10 tỷ VNĐ nếu khách chọn phương án thanh toán sớm trong 15 ngày (giả sử thanh toán sớm trung bình 300 ngày trên 70% giá trị), và trích dẫn chính xác điều khoản áp dụng.",
+  "expected_ground_truth": {
+    "base_price_vnd": 10000000000,
+    "upfront_discount_rate": 0.095,
+    "price_after_upfront_vnd": 9050000000,
+    "early_cashflow_annual_rate": 0.11,
+    "early_payment_days": 300,
+    "early_payment_ratio": 0.7,
+    "early_cashflow_discount_vnd": 632876712,
+    "net_payable_pre_vat_vnd": 8417123288,
+    "required_citations": [
+      "chiết khấu 9.5% trên giá gốc trước VAT và KPBT",
+      "chiết khấu dòng tiền 11%/năm tính trên số tiền và số ngày thanh toán trước hạn"
+    ],
+    "forbidden_hallucinations": [
+      "hưởng đồng thời hỗ trợ lãi suất 0% và chiết khấu thanh toán sớm 9.5%"
+    ]
+  }
+}

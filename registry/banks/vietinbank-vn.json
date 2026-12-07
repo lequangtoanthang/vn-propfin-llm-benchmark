@@ -1,0 +1,16 @@
+{
+  "id": "vietinbank-vn",
+  "bank_name": "VietinBank (Vietnam Joint Stock Commercial Bank for Industry and Trade)",
+  "country_code": "VN",
+  "currency": "VND",
+  "max_ltv_rate": 0.7,
+  "max_term_months": 300,
+  "promo_fixed_rate_annual": 0.066,
+  "promo_months": 24,
+  "floating_rate_estimate_annual": 0.098,
+  "max_grace_principal_months": 24,
+  "early_repayment_fee_year1_rate": 0.015,
+  "updated_at": "2026-12-01",
+  "source_url": "https://www.vietinbank.vn",
+  "contributor_github": "lequangtoanthang"
+}

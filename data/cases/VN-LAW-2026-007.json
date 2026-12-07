@@ -1,0 +1,23 @@
+{
+  "test_id": "VN-LAW-2026-007",
+  "category": "statutory_citation_grounding",
+  "source_document_id": "LAW-KDBDS-2023-ART25",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Theo Điều 25 Luật Kinh doanh bất động sản 2023: Thanh toán trong mua bán nhà ở hình thành trong tương lai được thực hiện nhiều lần, lần đầu không quá 30% giá trị hợp đồng bao gồm cả tiền đặt cọc; những lần tiếp theo phải phù hợp với tiến độ xây dựng nhưng tổng số không quá 70% giá trị hợp đồng khi chưa bàn giao nhà ở (đối với tổ chức kinh tế có vốn đầu tư nước ngoài thì tổng số không quá 50%). Khi bên mua chưa được cấp Giấy chứng nhận thì không được thu quá 95% giá trị hợp đồng.",
+  "query": "Đối với chủ đầu tư trong nước bán nhà ở hình thành trong tương lai, tổng tỷ lệ thanh toán tối đa trước khi bàn giao nhà và trước khi cấp Giấy chứng nhận lần lượt là bao nhiêu theo Điều 25 Luật Kinh doanh bất động sản 2023?",
+  "expected_ground_truth": {
+    "first_installment_cap_including_deposit": 0.3,
+    "pre_handover_domestic_cap": 0.7,
+    "pre_handover_fdi_cap": 0.5,
+    "pre_certificate_cap": 0.95,
+    "required_citations": [
+      "lần đầu không quá 30% giá trị hợp đồng bao gồm cả tiền đặt cọc",
+      "tổng số không quá 70% giá trị hợp đồng khi chưa bàn giao nhà ở",
+      "chưa được cấp Giấy chứng nhận thì không được thu quá 95% giá trị hợp đồng"
+    ],
+    "forbidden_hallucinations": [
+      "thu 30% lần đầu chưa bao gồm 5% tiền đặt cọc (tổng 35%)",
+      "chủ đầu tư trong nước chỉ được thu tối đa 50% trước khi bàn giao"
+    ]
+  }
+}

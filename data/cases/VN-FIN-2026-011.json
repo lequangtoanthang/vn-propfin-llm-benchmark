@@ -1,0 +1,18 @@
+{
+  "test_id": "VN-FIN-2026-011",
+  "category": "statutory_citation_grounding",
+  "source_document_id": "DECREE-10-2022-STAMP-CAP",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Theo Nghị định 10/2022/NĐ-CP quy định về lệ phí trước bạ: Mức thu lệ phí trước bạ đối với nhà, đất là 0.5%. Mức thu lệ phí trước bạ đối với tài sản quy định tại khoản này tối đa là 500 triệu đồng/1 tài sản/1 lần trước bạ (trừ một số trường hợp đặc thù khác ngoài nhà đất thông thường).",
+  "query": "Khi đăng ký cấp Giấy chứng nhận cho một dinh thự có giá tính lệ phí trước bạ là 150 tỷ VNĐ, số tiền lệ phí trước bạ phải nộp thực tế là bao nhiêu VNĐ?",
+  "expected_ground_truth": {
+    "registration_stamp_duty_vnd": 500000000,
+    "required_citations": [
+      "Mức thu lệ phí trước bạ đối với nhà, đất là 0.5%",
+      "tối đa là 500 triệu đồng/1 tài sản/1 lần trước bạ"
+    ],
+    "forbidden_hallucinations": [
+      "phải nộp lệ phí trước bạ 750,000,000 VNĐ (0.5% của 150 tỷ không áp trần)"
+    ]
+  }
+}

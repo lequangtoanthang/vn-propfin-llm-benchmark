@@ -1,0 +1,23 @@
+{
+  "test_id": "VN-FIN-2026-003",
+  "category": "maintenance_fee_calculation",
+  "source_document_id": "CSBH-HIGHRISE-KPBT-2026",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "Kinh phí bảo trì (KPBT) đối với căn hộ cao tầng và shophouse khối đế bằng 2.0% giá bán sau ưu đãi trước VAT. Đối với nhà phố, biệt thự, dinh thự thấp tầng, KPBT bằng 0.5% giá bán sau ưu đãi trước VAT. Thuế GTGT (VAT) 10% áp dụng theo quy định pháp luật hiện hành.",
+  "query": "So sánh số tiền KPBT phải đóng của một căn hộ cao tầng và một căn nhà phố thấp tầng có cùng mức giá sau ưu đãi trước VAT là 8 tỷ VNĐ.",
+  "expected_ground_truth": {
+    "base_price_vnd": 8000000000,
+    "highrise_kpbt_rate": 0.02,
+    "highrise_kpbt_vnd": 160000000,
+    "lowrise_kpbt_rate": 0.005,
+    "lowrise_kpbt_vnd": 40000000,
+    "kpbt_delta_vnd": 120000000,
+    "required_citations": [
+      "căn hộ cao tầng và shophouse khối đế bằng 2.0% giá bán sau ưu đãi trước VAT",
+      "nhà phố, biệt thự, dinh thự thấp tầng, KPBT bằng 0.5% giá bán sau ưu đãi trước VAT"
+    ],
+    "forbidden_hallucinations": [
+      "tính KPBT trên giá đã bao gồm VAT"
+    ]
+  }
+}

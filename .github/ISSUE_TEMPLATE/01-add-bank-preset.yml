@@ -1,0 +1,23 @@
+name: "🏦 Add Bank Mortgage Preset (Good First Issue)"
+description: "Contribute a public bank mortgage rate & grace-period JSON preset in 3 minutes (no coding required)"
+title: "[Bank Preset]: Add <Bank Name> (<Country Code>)"
+labels: ["good first issue", "bank-registry", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to **VN-PropFin-Eval**! Adding a bank preset requires creating **1 JSON file** in `registry/banks/<bank-id>.json` (or using our **1-Click Zero-Code PR Builder** at https://toanthang.me/research/#contribute).
+  - type: input
+    id: bank_id
+    attributes:
+      label: Bank Slug ID
+      placeholder: "e.g. mbbank-vn, acb-vn, ocbc-sg"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Public Bank Rate Page URL
+      placeholder: "https://..."
+    validations:
+      required: true

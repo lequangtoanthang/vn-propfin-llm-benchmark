@@ -1,12 +1,31 @@
 {
   "name": "@toanthang/vn-propfin-llm-benchmark",
-  "version": "1.0.2",
-  "description": "Open-source evaluation framework and dataset for LLM factuality, citation fidelity, and financial amortization reasoning in low-resource domains.",
+  "version": "2.0.0",
+  "description": "Open-source evaluation harness, Model Context Protocol (MCP) verification server, Agent Skills (SKILL.md), and community ground-truth registry for LLM factuality and financial reasoning in emerging-market legal & real estate domains.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "vn-propfin-mcp": "./dist/mcp_server.js",
+    "vn-propfin-eval": "./dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "data/",
+    "registry/",
+    "skills/",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
-    "eval:sample": "ts-node src/evaluator.ts --dataset ./data/ground_truth_policies_sample.json",
+    "validate": "npm run build && node dist/cli.js validate",
+    "bundle": "npm run build && node dist/cli.js bundle",
+    "stats": "npm run build && node dist/cli.js stats",
+    "mcp": "node dist/mcp_server.js",
+    "eval:sample": "npm run build && node dist/evaluator.js --dataset ./data/ground_truth_policies_sample.json",
+    "eval:claude:zeroshot": "npm run build && node dist/evaluator.js --mode zero-shot",
+    "eval:claude:tools": "npm run build && node dist/evaluator.js --mode tool-use",
     "test": "vitest run"
   },
   "repository": {
@@ -14,22 +33,33 @@
     "url": "https://github.com/lequangtoanthang/vn-propfin-llm-benchmark.git"
   },
   "homepage": "https://toanthang.me/research",
+  "bugs": {
+    "url": "https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/issues"
+  },
   "keywords": [
     "llm-benchmark",
+    "model-context-protocol",
+    "mcp-server",
+    "agent-skills",
     "factuality",
     "citation-reliability",
     "hallucination-mitigation",
     "financial-reasoning",
+    "proptech",
     "vietnamese-dataset",
     "anthropic-claude"
   ],
   "author": "Lê Quang Toàn Thắng <info@toanthang.me> (https://toanthang.me)",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.36.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@types/node": "^22.10.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"

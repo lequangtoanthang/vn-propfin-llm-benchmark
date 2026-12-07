@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toanthang.me/research/bank.schema.json",
+  "title": "VN-PropFin-Eval Community Bank Mortgage Preset Schema",
+  "type": "object",
+  "required": [
+    "id",
+    "bank_name",
+    "country_code",
+    "currency",
+    "max_ltv_rate",
+    "max_term_months",
+    "promo_fixed_rate_annual",
+    "promo_months",
+    "floating_rate_estimate_annual",
+    "max_grace_principal_months",
+    "early_repayment_fee_year1_rate",
+    "updated_at",
+    "source_url",
+    "contributor_github"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "bank_name": { "type": "string", "minLength": 2 },
+    "country_code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "currency": { "type": "string", "minLength": 3, "maxLength": 4 },
+    "max_ltv_rate": { "type": "number", "minimum": 0.1, "maximum": 1.0 },
+    "max_term_months": { "type": "integer", "minimum": 12, "maximum": 480 },
+    "promo_fixed_rate_annual": { "type": "number", "minimum": 0, "maximum": 0.3 },
+    "promo_months": { "type": "integer", "minimum": 0, "maximum": 120 },
+    "floating_rate_estimate_annual": { "type": "number", "minimum": 0.01, "maximum": 0.35 },
+    "max_grace_principal_months": { "type": "integer", "minimum": 0, "maximum": 120 },
+    "early_repayment_fee_year1_rate": { "type": "number", "minimum": 0, "maximum": 0.1 },
+    "updated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "source_url": { "type": "string", "format": "uri" },
+    "contributor_github": { "type": "string", "minLength": 1 }
+  }
+}

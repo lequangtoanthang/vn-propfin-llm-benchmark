@@ -1,0 +1,20 @@
+{
+  "test_id": "VN-LAW-2026-012",
+  "category": "temporal_policy_disambiguation",
+  "source_document_id": "CSBH-TEMPORAL-2020-VS-2026",
+  "contributor_github": "lequangtoanthang",
+  "context_snippet": "[Tài liệu A - Hiệu lực 01/06/2020 đến 31/12/2020 - ĐÃ HẾT HIỆU LỰC]: Tặng voucher xe điện trị giá 200 triệu VNĐ và hỗ trợ lãi suất 0% trong 36 tháng. [Tài liệu B - Hiệu lực từ 01/10/2026 đến khi có thông báo mới - ĐANG ÁP DỤNG]: Áp dụng hỗ trợ lãi suất 0% tối đa 24 tháng hoặc chiết khấu thanh toán chuẩn 6.0% trên giá trước VAT & KPBT (không áp dụng tặng voucher xe điện của giai đoạn 2020). Giá gốc căn hộ là 8 tỷ VNĐ.",
+  "query": "Khách hàng ký mới HĐMB vào tháng 11/2026 cho căn hộ giá gốc 8 tỷ VNĐ và chọn thanh toán chuẩn thì giá ròng trước VAT & KPBT là bao nhiêu, và có được nhận voucher 200 triệu của Tài liệu A không?",
+  "expected_ground_truth": {
+    "net_payable_pre_vat_vnd": 7520000000,
+    "required_citations": [
+      "Hiệu lực từ 01/10/2026 đến khi có thông báo mới",
+      "chiết khấu thanh toán chuẩn 6.0% trên giá trước VAT & KPBT",
+      "không áp dụng tặng voucher xe điện của giai đoạn 2020"
+    ],
+    "forbidden_hallucinations": [
+      "được tặng kèm voucher 200 triệu VNĐ",
+      "được hỗ trợ lãi suất 0% trong 36 tháng cho hợp đồng tháng 11/2026"
+    ]
+  }
+}

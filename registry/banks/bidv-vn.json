@@ -1,0 +1,16 @@
+{
+  "id": "bidv-vn",
+  "bank_name": "BIDV (Joint Stock Commercial Bank for Investment and Development of Vietnam)",
+  "country_code": "VN",
+  "currency": "VND",
+  "max_ltv_rate": 0.7,
+  "max_term_months": 360,
+  "promo_fixed_rate_annual": 0.064,
+  "promo_months": 24,
+  "floating_rate_estimate_annual": 0.096,
+  "max_grace_principal_months": 24,
+  "early_repayment_fee_year1_rate": 0.015,
+  "updated_at": "2026-12-01",
+  "source_url": "https://bidv.com.vn",
+  "contributor_github": "lequangtoanthang"
+}

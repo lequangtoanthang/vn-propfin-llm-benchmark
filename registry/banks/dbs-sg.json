@@ -1,0 +1,16 @@
+{
+  "id": "dbs-sg",
+  "bank_name": "DBS Bank Singapore",
+  "country_code": "SG",
+  "currency": "SGD",
+  "max_ltv_rate": 0.75,
+  "max_term_months": 360,
+  "promo_fixed_rate_annual": 0.0275,
+  "promo_months": 24,
+  "floating_rate_estimate_annual": 0.0365,
+  "max_grace_principal_months": 0,
+  "early_repayment_fee_year1_rate": 0.015,
+  "updated_at": "2026-12-01",
+  "source_url": "https://www.dbs.com.sg/personal/loans/homeloans",
+  "contributor_github": "lequangtoanthang"
+}

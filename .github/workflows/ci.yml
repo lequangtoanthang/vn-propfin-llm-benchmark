@@ -1,4 +1,4 @@
-name: VN-PropFin-Eval CI
+name: VN-PropFin-Eval CI & PR Schema Gate
 
 on:
   push:
@@ -7,7 +7,8 @@ on:
     branches: ["main"]
 
 jobs:
-  verify:
+  build-validate-and-test:
+    name: TypeScript Build, Zod Schema Gate & Unit Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -17,18 +18,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: "npm"
 
-      - name: Validate JSON dataset & schema
-        run: |
-          node -e '
-            const fs = require("fs");
-            const schema = JSON.parse(fs.readFileSync("./data/schema.json", "utf8"));
-            const data = JSON.parse(fs.readFileSync("./data/ground_truth_policies_sample.json", "utf8"));
-            if (!Array.isArray(data) || data.length < 5) throw new Error("Invalid dataset");
-            for (const item of data) {
-              if (!item.test_id || !item.expected_ground_truth.required_citations.length) {
-                throw new Error("Missing required fields in " + item.test_id);
-              }
-            }
-            console.log("Validated", data.length, "ground-truth instances against", schema.title);
-          '
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build TypeScript & Validate All Community PR Files
+        run: npm run validate
+
+      - name: Run Deterministic Financial & MCP Unit Tests
+        run: npm test
