@@ -2,6 +2,11 @@
 
 All notable changes to `@toanthang/vn-propfin-llm-benchmark` are documented in this file.
 
+## [2.0.1] - 2026-12-07
+### Added
+- **Universal MCP Ecosystem Packaging**: Added `server.json` (`io.github.lequangtoanthang/vn-propfin`), `glama.json`, `smithery.yaml`, multi-stage production `Dockerfile`, and zero-install `npx -y github:lequangtoanthang/vn-propfin-llm-benchmark` support.
+- **Automated Release & GHCR Container Pipeline (`.github/workflows/release.yml`)**: Automatically publishes official GitHub Release tarballs, `ghcr.io/lequangtoanthang/vn-propfin-mcp:latest` OCI images, and public npm packages on version tags.
+
 ## [2.0.0] - 2026-12-07
 ### Added
 - **Executable MCP Server (`src/mcp_server.ts`)**: Full JSON-RPC 2.0 `stdio` transport exposing 6 deterministic financial, NPV, statutory tax, and bank-lookup tools for Claude Desktop and Claude Code.

@@ -1,10 +1,12 @@
 {
-  "name": "@toanthang/vn-propfin-llm-benchmark",
-  "version": "2.0.0",
-  "description": "Open-source evaluation harness, Model Context Protocol (MCP) verification server, Agent Skills (SKILL.md), and community ground-truth registry for LLM factuality and financial reasoning in emerging-market legal & real estate domains.",
+  "name": "vn-propfin-llm-benchmark",
+  "version": "2.0.1",
+  "mcpName": "io.github.lequangtoanthang/vn-propfin",
+  "description": "Open-source evaluation harness, Model Context Protocol (MCP) deterministic verification server, Agent Skills (SKILL.md), and community ground-truth registry for LLM factuality and financial reasoning in emerging-market legal & real estate domains.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
+    "vn-propfin-llm-benchmark": "./dist/mcp_server.js",
     "vn-propfin-mcp": "./dist/mcp_server.js",
     "vn-propfin-eval": "./dist/cli.js"
   },
@@ -13,11 +15,15 @@
     "data/",
     "registry/",
     "skills/",
+    "server.json",
+    "glama.json",
+    "smithery.yaml",
     "README.md",
     "DESIGN.md",
     "LICENSE"
   ],
   "scripts": {
+    "prepare": "tsc",
     "build": "tsc",
     "validate": "npm run build && node dist/cli.js validate",
     "bundle": "npm run build && node dist/cli.js bundle",
@@ -37,15 +43,17 @@
     "url": "https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/issues"
   },
   "keywords": [
-    "llm-benchmark",
-    "model-context-protocol",
+    "mcp",
     "mcp-server",
+    "model-context-protocol",
+    "llm-benchmark",
     "agent-skills",
     "factuality",
     "citation-reliability",
     "hallucination-mitigation",
     "financial-reasoning",
     "proptech",
+    "real-estate",
     "vietnamese-dataset",
     "anthropic-claude"
   ],

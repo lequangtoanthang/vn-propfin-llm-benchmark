@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-gv="2.0.0">
+<html lang="en" data-gv="2.0.1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,7 +19,7 @@
   <div class="container navbar">
     <div class="brand-wrap">
       <a class="brand" href="/research/">TOANTHANG / AI RESEARCH</a>
-      <span class="badge-pill">v2.0.0 · MCP + MIT</span>
+      <span class="badge-pill">v2.0.1 · MCP + GHCR + MIT</span>
     </div>
     <div class="links" role="navigation" aria-label="Section links">
       <a href="#problem">Problem</a>
@@ -38,7 +38,7 @@
     <div class="container">
       <div class="badge-row">
         <span class="eyebrow-tag">BENCHMARK · MCP SERVER · AGENT SKILLS · REGISTRY</span>
-        <a class="eyebrow-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a class="eyebrow-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/releases/tag/v2.0.1" target="_blank" rel="noopener noreferrer">Release v2.0.1</a>
         <a class="eyebrow-link" href="https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/blob/main/GOOD_FIRST_ISSUES.md" target="_blank" rel="noopener noreferrer">36 Good First Issues ↗</a>
         <a class="eyebrow-link" href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a>
       </div>
@@ -524,12 +524,12 @@ When evaluating buy-to-let residential or shophouse properties:
       <div class="code-grid">
         <div class="code-box">
           <div class="code-header">
-            <span>1. CLI &amp; Claude MCP Configuration</span>
-            <button type="button" class="copy-btn" data-copy="git clone https://github.com/lequangtoanthang/vn-propfin-llm-benchmark.git&#10;cd vn-propfin-llm-benchmark&#10;npm install&#10;npm run validate&#10;npm test">Copy CLI</button>
+            <span>1. Zero-Install Claude MCP &amp; CLI Execution</span>
+            <button type="button" class="copy-btn" data-copy="{&#10;  &quot;mcpServers&quot;: {&#10;    &quot;vn-propfin&quot;: {&#10;      &quot;command&quot;: &quot;npx&quot;,&#10;      &quot;args&quot;: [&quot;-y&quot;, &quot;github:lequangtoanthang/vn-propfin-llm-benchmark&quot;]&#10;    }&#10;  }&#10;}">Copy MCP JSON</button>
           </div>
-          <pre><code>git clone https://github.com/lequangtoanthang/vn-propfin-llm-benchmark.git
-cd vn-propfin-llm-benchmark
-npm install &amp;&amp; npm run validate &amp;&amp; npm test
+          <pre><code># Zero-install via npx (GitHub) or Docker (GHCR):
+npx -y github:lequangtoanthang/vn-propfin-llm-benchmark
+docker run -i --rm ghcr.io/lequangtoanthang/vn-propfin-mcp:latest
 
 # Live Claude Evaluation (Zero-Shot vs MCP Tool-Use)
 export ANTHROPIC_API_KEY="sk-ant-..."
