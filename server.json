@@ -3,7 +3,7 @@
   "name": "io.github.lequangtoanthang/vn-propfin",
   "title": "VN-PropFin Deterministic Financial & Legal Verification MCP Server",
   "description": "Deterministic real-estate cashflow (ACT/365), NPV schedule comparison, post-grace HTLS amortization stress test, statutory Vietnam tax/deposit verifier, and bank mortgage preset registry.",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "repository": {
     "url": "https://github.com/lequangtoanthang/vn-propfin-llm-benchmark",
     "source": "github"
@@ -12,14 +12,14 @@
     {
       "registryType": "npm",
       "identifier": "vn-propfin-llm-benchmark",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "transport": {
         "type": "stdio"
       }
     },
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/lequangtoanthang/vn-propfin-mcp:2.0.1",
+      "identifier": "ghcr.io/lequangtoanthang/vn-propfin-mcp:2.0.2",
       "transport": {
         "type": "stdio"
       }

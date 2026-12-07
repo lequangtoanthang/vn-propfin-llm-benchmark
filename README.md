@@ -1,7 +1,7 @@
 # VN-PropFin-Eval v2.0: LLM Factuality Benchmark, MCP Verification Server & Community PropFin Registry
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-2.0.1-emerald.svg)](https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/releases)
+[![Version](https://img.shields.io/badge/version-2.0.2-emerald.svg)](https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/releases)
 [![MCP Compatible](https://img.shields.io/badge/MCP-JSON--RPC_2.0_Server-63e6be)](https://modelcontextprotocol.io)
 [![GHCR Docker](https://img.shields.io/badge/GHCR-ghcr.io%2Flequangtoanthang%2Fvn--propfin--mcp-2496ED)](https://github.com/lequangtoanthang/vn-propfin-llm-benchmark/pkgs/container/vn-propfin-mcp)
 [![Live Portal & PR Studio](https://img.shields.io/badge/Live_Portal_%26_PR_Builder-toanthang.me%2Fresearch-orange)](https://toanthang.me/research)

@@ -1,6 +1,6 @@
 {
   "name": "vn-propfin-llm-benchmark",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "mcpName": "io.github.lequangtoanthang/vn-propfin",
   "description": "Open-source evaluation harness, Model Context Protocol (MCP) deterministic verification server, Agent Skills (SKILL.md), and community ground-truth registry for LLM factuality and financial reasoning in emerging-market legal & real estate domains.",
   "main": "dist/index.js",
