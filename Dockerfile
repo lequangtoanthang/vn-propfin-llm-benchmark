@@ -13,6 +13,7 @@ COPY skills ./skills
 RUN npm run build && node dist/cli.js validate
 
 FROM node:20-alpine
+LABEL io.modelcontextprotocol.server.name="io.github.lequangtoanthang/vn-propfin"
 WORKDIR /app
 ENV NODE_ENV=production
 
