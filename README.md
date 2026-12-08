@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![npm version](https://img.shields.io/npm/v/vn-propfin-llm-benchmark.svg)](https://www.npmjs.com/package/vn-propfin-llm-benchmark)
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.lequangtoanthang%2Fvn--propfin-63e6be)](https://registry.modelcontextprotocol.io/v0/servers?search=vn-propfin)
+[![vn-propfin-llm-benchmark MCP server](https://glama.ai/mcp/servers/lequangtoanthang/vn-propfin-llm-benchmark/badges/score.svg)](https://glama.ai/mcp/servers/lequangtoanthang/vn-propfin-llm-benchmark)
 [![GHCR Docker](https://img.shields.io/badge/GHCR-ghcr.io%2Flequangtoanthang%2Fvn--propfin--mcp-2496ED)](https://github.com/lequangtoanthang?tab=packages)
 [![Live Portal & PR Studio](https://img.shields.io/badge/Live_Portal_%26_PR_Builder-toanthang.me%2Fresearch-orange)](https://toanthang.me/research)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome_(36_Good_First_Issues)-brightgreen.svg)](./GOOD_FIRST_ISSUES.md)
@@ -51,6 +52,8 @@ Or run via **GitHub Container Registry (Docker)**:
   }
 }
 ```
+
+Or inspect the server's 6 tools, check its quality score, and test it online on **[Glama MCP Directory](https://glama.ai/mcp/servers/lequangtoanthang/vn-propfin-llm-benchmark)** using **[MCP Inspector](https://glama.ai/mcp/inspector)**.
 
 ### Exposed MCP Verification Tools (`tools/list`)
 | Tool Name | Purpose |
