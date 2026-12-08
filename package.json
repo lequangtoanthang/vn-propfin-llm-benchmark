@@ -6,11 +6,12 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "vn-propfin-llm-benchmark": "./dist/mcp_server.js",
-    "vn-propfin-mcp": "./dist/mcp_server.js",
-    "vn-propfin-eval": "./dist/cli.js"
+    "vn-propfin-llm-benchmark": "bin/vn-propfin-mcp.js",
+    "vn-propfin-mcp": "bin/vn-propfin-mcp.js",
+    "vn-propfin-eval": "bin/vn-propfin-eval.js"
   },
   "files": [
+    "bin/",
     "dist/",
     "data/",
     "registry/",
@@ -36,7 +37,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/lequangtoanthang/vn-propfin-llm-benchmark.git"
+    "url": "git+https://github.com/lequangtoanthang/vn-propfin-llm-benchmark.git"
   },
   "homepage": "https://toanthang.me/research",
   "bugs": {

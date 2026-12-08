@@ -20,6 +20,7 @@ COPY --from=builder /app/package.json /app/package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 COPY --from=builder /app/dist ./dist
+COPY bin ./bin
 COPY --from=builder /app/data ./data
 COPY --from=builder /app/registry ./registry
 COPY --from=builder /app/skills ./skills
